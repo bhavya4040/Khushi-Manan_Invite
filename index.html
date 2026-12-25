@@ -743,6 +743,158 @@
       opacity: 0.9;
     }
 
+    /* Glittery Bow & Pouring Flower Shower */
+    .bow-stage {
+      position: relative;
+      width: 210px;
+      height: 150px;
+      margin: 0 auto 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: floatSeal 3.2s ease-in-out infinite;
+    }
+
+    .bow-svg {
+      width: 210px;
+      height: 150px;
+      filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.65));
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
+    }
+
+    #opening-overlay.parted .bow-svg {
+      transform: scale(1.28) rotate(-4deg);
+      opacity: 0;
+    }
+
+    .bow-shimmer {
+      animation: bowGlow 2.2s ease-in-out infinite alternate;
+    }
+
+    @keyframes bowGlow {
+      0% { filter: drop-shadow(0 0 6px rgba(243, 223, 176, 0.35)); }
+      100% { filter: drop-shadow(0 0 18px rgba(243, 223, 176, 0.9)); }
+    }
+
+    #flower-shower {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 350;
+      overflow: hidden;
+    }
+
+    .shower-petal {
+      position: absolute;
+      top: -40px;
+      width: 14px;
+      height: 18px;
+      border-radius: 65% 35% 65% 35%;
+      opacity: 0.92;
+      animation: petalPour linear forwards;
+      will-change: transform, opacity;
+    }
+
+    @keyframes petalPour {
+      0% {
+        transform: translateY(-40px) translateX(0) rotate(0deg) scale(0.8);
+        opacity: 0;
+      }
+      10% { opacity: 0.95; }
+      85% { opacity: 0.9; }
+      100% {
+        transform: translateY(108vh) translateX(var(--drift, 40px)) rotate(var(--spin, 420deg)) scale(1.05);
+        opacity: 0;
+      }
+    }
+
+    /* Tap-to-Shower Phoolon Ki Varsha Button */
+    .varsha-btn-wrap {
+      margin-top: 22px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .varsha-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 175, 106, 0.72);
+      background: linear-gradient(135deg, rgba(243, 224, 255, 0.92), rgba(255, 244, 214, 0.95));
+      color: var(--ink);
+      font-family: 'Poppins', 'Noto Serif Devanagari', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(77, 44, 104, 0.16);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .varsha-btn:active {
+      transform: scale(0.94);
+    }
+
+    .varsha-btn .lotus-icon {
+      font-size: 17px;
+      animation: lotusFloat 2.4s ease-in-out infinite;
+    }
+
+    @keyframes lotusFloat {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-2px) scale(1.1); }
+    }
+
+    /* Butterfly Trail on Scroll */
+    #butterfly-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 340;
+      overflow: hidden;
+    }
+
+    .butterfly {
+      position: absolute;
+      bottom: -44px;
+      width: 28px;
+      height: 24px;
+      opacity: 0;
+      animation: butterflyRise var(--bf-dur, 5.5s) ease-in-out forwards;
+      will-change: transform, opacity;
+      filter: drop-shadow(0 4px 10px rgba(212, 175, 106, 0.45));
+    }
+
+    .butterfly svg {
+      width: 100%;
+      height: 100%;
+      animation: wingFlap 0.34s ease-in-out infinite alternate;
+      transform-origin: center center;
+    }
+
+    @keyframes wingFlap {
+      0% { transform: scaleX(1) rotate(-3deg); }
+      100% { transform: scaleX(0.45) rotate(3deg); }
+    }
+
+    @keyframes butterflyRise {
+      0% {
+        transform: translateY(0) translateX(0) rotate(-6deg) scale(0.75);
+        opacity: 0;
+      }
+      12% { opacity: 0.95; }
+      50% {
+        transform: translateY(-54vh) translateX(var(--bf-sway, 48px)) rotate(8deg) scale(1.02);
+        opacity: 0.92;
+      }
+      88% { opacity: 0.8; }
+      100% {
+        transform: translateY(-116vh) translateX(calc(var(--bf-sway, 48px) * -0.6)) rotate(-10deg) scale(0.88);
+        opacity: 0;
+      }
+    }
+
     /* Save the Date (.ics) Button */
     .ics-wrap {
       margin-top: 18px;
@@ -827,12 +979,12 @@
        SAME folder as this HTML file, OR paste a direct .mp3 URL
        inside src="" below.
        ============================================================ -->
-  <audio id="bg-music" loop preload="auto">
-    <source src="song.mp3" type="audio/mpeg">
+  <audio id="bg-music" autoplay muted loop preload="auto">
+    <source src="https://res.cloudinary.com/tiwhmdbf/video/upload/v1798193728/Kudmayi_PenduJatt.dev.mp3" type="audio/mpeg">
   </audio>
 
   <!-- Floating Music Toggle (Top-Left) -->
-  <button id="music-toggle" type="button" aria-label="Toggle music">🔇</button>
+  <button id="music-toggle" type="button" aria-label="Unmute music" title="Tap to unmute">🔇</button>
 
   <!-- Language Toggle (Top-Right) -->
   <div class="lang-toggle" aria-label="Language toggle">
@@ -842,6 +994,12 @@
 
   <!-- Continuous Ambient Gold Dust / Sparkles -->
   <canvas id="ambient-canvas"></canvas>
+
+  <!-- Pouring Flower Shower Layer -->
+  <div id="flower-shower"></div>
+
+  <!-- Butterfly Trail Layer -->
+  <div id="butterfly-layer"></div>
 
   <!-- DRAMATIC GLITTER & VELVET CURTAIN OPENING (NO SKIP BUTTON) -->
   <div id="opening-overlay">
@@ -853,32 +1011,64 @@
       <div class="opening-blessing">।। श्री महावीराय नमः ।। • जय जिनेन्द्र !</div>
       <div class="opening-names">Khushi &amp; Manan</div>
 
-      <div class="seal-btn">
-        <svg class="seal-svg" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+      <div class="bow-stage">
+        <svg class="bow-svg bow-shimmer" viewBox="0 0 240 170" xmlns="http://www.w3.org/2000/svg">
           <defs>
-            <radialGradient id="waxGrad" cx="35%" cy="30%" r="70%">
-              <stop offset="0%" stop-color="#f7e6bd"/>
-              <stop offset="48%" stop-color="#d4af6a"/>
-              <stop offset="85%" stop-color="#9e7634"/>
-              <stop offset="100%" stop-color="#6f4f1c"/>
-            </radialGradient>
-            <linearGradient id="ribbonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#e5cdf7"/>
-              <stop offset="50%" stop-color="#b486da"/>
-              <stop offset="100%" stop-color="#7c4ba8"/>
+            <linearGradient id="bowLilac" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#f3e5ff"/>
+              <stop offset="35%" stop-color="#cfa8f0"/>
+              <stop offset="70%" stop-color="#8d5bb8"/>
+              <stop offset="100%" stop-color="#5a2e82"/>
             </linearGradient>
+            <linearGradient id="bowGoldEdge" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#fff4d1"/>
+              <stop offset="50%" stop-color="#d4af6a"/>
+              <stop offset="100%" stop-color="#fff4d1"/>
+            </linearGradient>
+            <radialGradient id="knotGold" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#fff8e3"/>
+              <stop offset="50%" stop-color="#d4af6a"/>
+              <stop offset="100%" stop-color="#8c6728"/>
+            </radialGradient>
+            <pattern id="glitterDots" width="12" height="12" patternUnits="userSpaceOnUse">
+              <circle cx="3" cy="4" r="1" fill="#fff9e6" opacity="0.85"/>
+              <circle cx="9" cy="2" r="0.8" fill="#f3dfb0" opacity="0.75"/>
+              <circle cx="7" cy="9" r="1.1" fill="#ffffff" opacity="0.8"/>
+              <circle cx="2" cy="10" r="0.7" fill="#ecd2ff" opacity="0.7"/>
+            </pattern>
           </defs>
-          <path d="M58 62 C24 38, 6 52, 20 74 C30 88, 50 74, 58 64 Z" fill="url(#ribbonGrad)" opacity="0.95"/>
-          <path d="M62 62 C96 38, 114 52, 100 74 C90 88, 70 74, 62 64 Z" fill="url(#ribbonGrad)" opacity="0.95"/>
-          <path d="M54 70 L32 108 L44 102 L48 112 L59 74 Z" fill="url(#ribbonGrad)"/>
-          <path d="M66 70 L88 108 L76 102 L72 112 L61 74 Z" fill="url(#ribbonGrad)"/>
-          <path d="M60 18 C70 16, 78 21, 86 27 C95 34, 101 44, 100 56 C102 67, 97 78, 89 87 C80 96, 70 100, 58 99 C47 101, 36 96, 28 87 C20 78, 17 67, 19 56 C17 44, 23 33, 32 26 C40 20, 50 16, 60 18 Z" fill="url(#waxGrad)"/>
-          <circle cx="60" cy="59" r="31" fill="none" stroke="#fff3d1" stroke-opacity="0.55" stroke-width="1.5"/>
-          <text x="60" y="65" text-anchor="middle" fill="#fffaf0" font-family="Cormorant Garamond, serif" font-size="22" font-weight="700" letter-spacing="1">K&amp;M</text>
+
+          <!-- Flowing glitter ribbon tails -->
+          <path d="M112 78 C98 112, 74 136, 48 162 L72 152 L78 166 C100 140, 114 114, 120 82 Z" fill="url(#bowLilac)" stroke="url(#bowGoldEdge)" stroke-width="1.2"/>
+          <path d="M128 78 C142 112, 166 136, 192 162 L168 152 L162 166 C140 140, 126 114, 120 82 Z" fill="url(#bowLilac)" stroke="url(#bowGoldEdge)" stroke-width="1.2"/>
+          <path d="M112 78 C98 112, 74 136, 48 162 L72 152 L78 166 C100 140, 114 114, 120 82 Z" fill="url(#glitterDots)" opacity="0.65"/>
+          <path d="M128 78 C142 112, 166 136, 192 162 L168 152 L162 166 C140 140, 126 114, 120 82 Z" fill="url(#glitterDots)" opacity="0.65"/>
+
+          <!-- Left lush loop -->
+          <path d="M115 68 C68 18, 12 22, 14 68 C16 110, 72 104, 115 76 Z" fill="url(#bowLilac)" stroke="url(#bowGoldEdge)" stroke-width="1.5"/>
+          <path d="M115 68 C68 18, 12 22, 14 68 C16 110, 72 104, 115 76 Z" fill="url(#glitterDots)" opacity="0.8"/>
+          <path d="M108 72 C70 42, 34 44, 34 68" fill="none" stroke="#fff6db" stroke-width="1.4" stroke-opacity="0.55"/>
+
+          <!-- Right lush loop -->
+          <path d="M125 68 C172 18, 228 22, 226 68 C224 110, 168 104, 125 76 Z" fill="url(#bowLilac)" stroke="url(#bowGoldEdge)" stroke-width="1.5"/>
+          <path d="M125 68 C172 18, 228 22, 226 68 C224 110, 168 104, 125 76 Z" fill="url(#glitterDots)" opacity="0.8"/>
+          <path d="M132 72 C170 42, 206 44, 206 68" fill="none" stroke="#fff6db" stroke-width="1.4" stroke-opacity="0.55"/>
+
+          <!-- Center gold knot & monogram -->
+          <circle cx="120" cy="72" r="24" fill="url(#knotGold)" stroke="#fff7df" stroke-width="1.6"/>
+          <circle cx="120" cy="72" r="19" fill="none" stroke="#fff4d1" stroke-opacity="0.55" stroke-width="1"/>
+          <text x="120" y="77" text-anchor="middle" fill="#fffaf0" font-family="Cormorant Garamond, serif" font-size="15" font-weight="700" letter-spacing="0.5">K&amp;M</text>
+
+          <!-- Extra twinkling stars on the bow -->
+          <g fill="#fff8de">
+            <path d="M52 38 L54 44 L60 46 L54 48 L52 54 L50 48 L44 46 L50 44 Z"/>
+            <path d="M188 42 L189.5 47 L194.5 48.5 L189.5 50 L188 55 L186.5 50 L181.5 48.5 L186.5 47 Z"/>
+            <path d="M120 26 L121.5 31 L126.5 32.5 L121.5 34 L120 39 L118.5 34 L113.5 32.5 L118.5 31 Z"/>
+          </g>
         </svg>
       </div>
 
-      <div class="tap-label" data-en="Tap the seal to open" data-hi="खोलने के लिए मुहर पर टैप करें">Tap the seal to open</div>
+      <div class="tap-label" data-en="Tap the glittery bow to open" data-hi="खोलने के लिए ग्लिटर बो पर टैप करें">Tap the glittery bow to open</div>
     </div>
   </div>
 
@@ -954,6 +1144,13 @@
               Limdi (Gujarat)
             </div>
           </div>
+        </div>
+
+        <div class="varsha-btn-wrap">
+          <button type="button" class="varsha-btn" id="varsha-btn" aria-label="Shower flowers">
+            <span class="lotus-icon">🌸</span>
+            <span data-en="Shower Flowers (Phoolon Ki Varsha)" data-hi="फूलों की वर्षा करें">Shower Flowers (Phoolon Ki Varsha)</span>
+          </button>
         </div>
       </div>
     </section>
@@ -1161,16 +1358,84 @@
        ============================================================ */
     const bgMusic = document.getElementById('bg-music');
     const musicBtn = document.getElementById('music-toggle');
+    const SONG_START_SEC = 7;
+
+    function updateMusicBtn() {
+      const isMuted = bgMusic.muted || bgMusic.paused;
+      musicBtn.textContent = isMuted ? '🔇' : '🎵';
+      musicBtn.setAttribute('aria-label', isMuted ? 'Unmute music' : 'Mute music');
+      musicBtn.setAttribute('title', isMuted ? 'Tap to unmute' : 'Tap to mute');
+    }
+
+    // Start playing directly on load in a muted state from the 7th second
+    function startMutedAutoplay() {
+      bgMusic.muted = true;
+      try {
+        if (bgMusic.currentTime < SONG_START_SEC) {
+          bgMusic.currentTime = SONG_START_SEC;
+        }
+      } catch (e) {}
+      bgMusic.play().catch(() => {});
+      updateMusicBtn();
+    }
+
+    bgMusic.addEventListener('loadedmetadata', () => {
+      try { bgMusic.currentTime = SONG_START_SEC; } catch (e) {}
+      startMutedAutoplay();
+    });
+    startMutedAutoplay();
+
+    function playFromSeven() {
+      try {
+        if (bgMusic.currentTime < SONG_START_SEC) {
+          bgMusic.currentTime = SONG_START_SEC;
+        }
+      } catch (e) {}
+      if (bgMusic.paused) {
+        bgMusic.play().catch(() => {});
+      }
+      updateMusicBtn();
+    }
 
     function toggleMusic() {
-      if (bgMusic.paused) {
-        bgMusic.play().then(() => { musicBtn.textContent = '🎵'; }).catch(() => {});
+      if (bgMusic.muted || bgMusic.paused) {
+        bgMusic.muted = false;
+        try {
+          if (bgMusic.currentTime < SONG_START_SEC) {
+            bgMusic.currentTime = SONG_START_SEC;
+          }
+        } catch (e) {}
+        bgMusic.play().catch(() => {});
       } else {
-        bgMusic.pause();
-        musicBtn.textContent = '🔇';
+        bgMusic.muted = true;
       }
+      updateMusicBtn();
     }
     musicBtn.addEventListener('click', toggleMusic);
+
+    /* Pouring Flower Petals Shower (triggered on bow tap & date scratch reveal) */
+    function pourFlowers(count = 48) {
+      const container = document.getElementById('flower-shower');
+      const colors = [
+        'linear-gradient(135deg, #f3e0ff, #c598e8)',
+        'linear-gradient(135deg, #ffe3ec, #f29bb8)',
+        'linear-gradient(135deg, #fff1c9, #e6b95c)',
+        'linear-gradient(135deg, #e7d1f7, #9e6bc7)'
+      ];
+      for (let i = 0; i < count; i++) {
+        const petal = document.createElement('div');
+        petal.className = 'shower-petal';
+        petal.style.left = Math.random() * 100 + 'vw';
+        petal.style.background = colors[Math.floor(Math.random() * colors.length)];
+        const dur = 2.8 + Math.random() * 2.6;
+        petal.style.animationDuration = dur + 's';
+        petal.style.animationDelay = (Math.random() * 0.9) + 's';
+        petal.style.setProperty('--drift', (Math.random() * 140 - 70) + 'px');
+        petal.style.setProperty('--spin', (260 + Math.random() * 380) + 'deg');
+        container.appendChild(petal);
+        setTimeout(() => petal.remove(), (dur + 1.2) * 1000);
+      }
+    }
 
     /* ============================================================
        OPENING GLITTER CURTAIN CANVAS
@@ -1303,8 +1568,9 @@
     function openCurtains() {
       if (opened) return;
       opened = true;
-      bgMusic.play().then(() => { musicBtn.textContent = '🎵'; }).catch(() => {});
+      playFromSeven();
       burstSparkles(window.innerWidth / 2, window.innerHeight / 2);
+      pourFlowers(42);
       openingOverlay.classList.add('parted');
       document.body.classList.remove('locked');
       // Start loading all 3 videos immediately in the background so they're ready when scrolled to
@@ -1410,6 +1676,7 @@
           document.getElementById('scratch-hint').style.opacity = '0';
           const box = canvas.getBoundingClientRect();
           burstSparkles(box.left + box.width / 2, box.top + box.height / 2);
+          pourFlowers(65);
         }
       }
 
@@ -1490,6 +1757,63 @@
       document.body.removeChild(a);
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     });
+
+    /* ============================================================
+       TAP-TO-SHOWER PHOOLON KI VARSHA & BUTTERFLY TRAIL ON SCROLL
+       ============================================================ */
+    const varshaBtn = document.getElementById('varsha-btn');
+    if (varshaBtn) {
+      varshaBtn.addEventListener('click', () => {
+        pourFlowers(58);
+        const r = varshaBtn.getBoundingClientRect();
+        burstSparkles(r.left + r.width / 2, r.top + r.height / 2);
+      });
+    }
+
+    function launchButterflies(count = 7) {
+      const layer = document.getElementById('butterfly-layer');
+      if (!layer) return;
+      const palette = [
+        ['#f3e0ff', '#d4af6a'],
+        ['#e5c6fa', '#f3dfb0'],
+        ['#fff2cc', '#c39ee3']
+      ];
+      for (let i = 0; i < count; i++) {
+        const bf = document.createElement('div');
+        bf.className = 'butterfly';
+        const [wing, accent] = palette[i % palette.length];
+        bf.style.left = (10 + Math.random() * 80) + 'vw';
+        const dur = 4.6 + Math.random() * 2.8;
+        bf.style.setProperty('--bf-dur', dur + 's');
+        bf.style.setProperty('--bf-sway', (Math.random() * 110 - 55) + 'px');
+        bf.style.animationDelay = (i * 0.24) + 's';
+        bf.innerHTML = `<svg viewBox="0 0 36 30" xmlns="http://www.w3.org/2000/svg">
+          <path d="M18 15 C11 2, 1 4, 3 15 C4 22, 12 22, 18 17 Z" fill="${wing}" stroke="${accent}" stroke-width="1"/>
+          <path d="M18 15 C25 2, 35 4, 33 15 C32 22, 24 22, 18 17 Z" fill="${wing}" stroke="${accent}" stroke-width="1"/>
+          <path d="M18 17 C12 18, 8 25, 13 27 C16 28, 17 22, 18 19 Z" fill="${accent}" opacity="0.88"/>
+          <path d="M18 17 C24 18, 28 25, 23 27 C20 28, 19 22, 18 19 Z" fill="${accent}" opacity="0.88"/>
+          <line x1="18" y1="10" x2="18" y2="21" stroke="#6a4585" stroke-width="1.3" stroke-linecap="round"/>
+        </svg>`;
+        layer.appendChild(bf);
+        setTimeout(() => bf.remove(), (dur + 1.5) * 1000);
+      }
+    }
+
+    // Trigger butterflies when scrolling past the scalloped lace divider into the couple's card
+    const laceDivider = document.querySelector('.lace-divider');
+    let butterflyCooldown = false;
+    if (laceDivider) {
+      const bfIo = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting && !butterflyCooldown) {
+            butterflyCooldown = true;
+            launchButterflies(7);
+            setTimeout(() => { butterflyCooldown = false; }, 6000);
+          }
+        });
+      }, { threshold: 0.4 });
+      bfIo.observe(laceDivider);
+    }
   </script>
 </body>
 </html>

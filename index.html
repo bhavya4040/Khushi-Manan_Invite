@@ -161,42 +161,17 @@
 
     .curtain-panel {
       position: absolute;
-      top: 0;
-      bottom: 0;
-      width: 52%;
+      inset: 0;
       z-index: 1;
       background:
-        radial-gradient(ellipse at 50% 20%, rgba(195, 158, 227, 0.25), transparent 65%),
-        repeating-linear-gradient(
-          90deg,
-          rgba(16, 6, 26, 0.85) 0%,
-          rgba(69, 34, 102, 0.72) 6%,
-          rgba(116, 67, 158, 0.65) 11%,
-          rgba(42, 18, 66, 0.88) 17%,
-          rgba(16, 6, 26, 0.92) 22%
-        ),
-        linear-gradient(180deg, #1b0a2b 0%, #3d1d59 48%, #160822 100%);
-      box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.72);
-      transition: transform 1.6s cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: transform;
+        radial-gradient(ellipse at 50% 30%, rgba(195, 158, 227, 0.26) 0%, rgba(61, 29, 89, 0.72) 48%, #14081f 100%);
+      transition: transform 1.15s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.15s ease;
+      will-change: transform, opacity;
     }
 
-    .curtain-left {
-      left: 0;
-      border-right: 1px solid rgba(212, 175, 106, 0.28);
-    }
-
-    .curtain-right {
-      right: 0;
-      border-left: 1px solid rgba(212, 175, 106, 0.28);
-    }
-
-    #opening-overlay.parted .curtain-left {
-      transform: translateX(-104%);
-    }
-
-    #opening-overlay.parted .curtain-right {
-      transform: translateX(104%);
+    #opening-overlay.parted .curtain-panel {
+      transform: scale(1.08);
+      opacity: 0;
     }
 
     .opening-center {
@@ -587,28 +562,60 @@
       margin-top: 4px;
     }
 
-    /* Timeline & Event Video Cards */
+    /* Glam Center-Aligned Wedding Itinerary */
+    .day-badge {
+      display: inline-block;
+      margin: 6px auto 16px;
+      padding: 8px 20px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #2b1340 0%, #4d2870 100%);
+      color: var(--gold-light);
+      font-family: 'Cormorant Garamond', 'Noto Serif Devanagari', serif;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      border: 1px solid rgba(212, 175, 106, 0.65);
+      box-shadow: 0 8px 20px rgba(52, 29, 70, 0.22);
+    }
+
     .timeline-item {
-      text-align: left;
-      padding: 14px 12px;
-      border-left: 2px solid var(--gold);
-      margin: 14px 0 14px 8px;
-      background: rgba(195, 158, 227, 0.08);
-      border-radius: 0 12px 12px 0;
+      text-align: center;
+      padding: 18px 16px;
+      margin: 14px auto;
+      max-width: 360px;
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.96), rgba(245, 235, 252, 0.85));
+      border: 1px solid rgba(212, 175, 106, 0.58);
+      border-radius: 18px;
+      box-shadow: 0 10px 26px rgba(52, 29, 70, 0.1), inset 0 0 0 1px rgba(255, 255, 255, 0.6);
+      position: relative;
+    }
+
+    .tl-emoji {
+      font-size: 26px;
+      line-height: 1;
+      margin-bottom: 6px;
+      filter: drop-shadow(0 3px 6px rgba(52, 29, 70, 0.15));
     }
 
     .tl-time {
-      font-size: 12px;
+      display: inline-block;
+      font-size: 11.5px;
       font-weight: 600;
       color: var(--gold-dark);
-      letter-spacing: 0.6px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 3px 12px;
+      border-radius: 999px;
+      background: rgba(212, 175, 106, 0.16);
+      margin-bottom: 6px;
     }
 
     .tl-name {
       font-family: 'Cormorant Garamond', 'Noto Serif Devanagari', serif;
-      font-size: 22px;
+      font-size: 23px;
       font-weight: 700;
       color: var(--ink);
+      line-height: 1.25;
     }
 
     .event-video-card {
@@ -784,16 +791,39 @@
       overflow: hidden;
     }
 
-    .shower-petal {
+    .shower-flower {
       position: absolute;
-      top: -40px;
-      width: 14px;
-      height: 18px;
-      border-radius: 65% 35% 65% 35%;
-      opacity: 0.92;
+      top: -48px;
+      width: 26px;
+      height: 26px;
+      opacity: 0.95;
       animation: petalPour linear forwards;
       will-change: transform, opacity;
+      filter: drop-shadow(0 3px 8px rgba(40, 18, 60, 0.35));
     }
+
+    .varsha-fab {
+      position: fixed;
+      bottom: 18px;
+      left: 16px;
+      z-index: 400;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(212, 175, 106, 0.8);
+      background: linear-gradient(135deg, rgba(43, 19, 64, 0.92), rgba(77, 40, 112, 0.92));
+      color: var(--gold-light);
+      font-size: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .varsha-fab:active { transform: scale(0.9); }
 
     @keyframes petalPour {
       0% {
@@ -979,12 +1009,17 @@
        SAME folder as this HTML file, OR paste a direct .mp3 URL
        inside src="" below.
        ============================================================ -->
-  <audio id="bg-music" autoplay muted loop preload="auto">
+  <audio id="bg-music" autoplay loop preload="auto">
     <source src="https://res.cloudinary.com/tiwhmdbf/video/upload/v1798193728/Kudmayi_PenduJatt.dev.mp3" type="audio/mpeg">
   </audio>
 
   <!-- Floating Music Toggle (Top-Left) -->
-  <button id="music-toggle" type="button" aria-label="Unmute music" title="Tap to unmute">🔇</button>
+  <button id="music-toggle" type="button" aria-label="Mute music" title="Tap to mute">🎵</button>
+
+  <!-- Floating Flower Shower Button (Bottom-Left) -->
+  <button type="button" class="varsha-fab" id="varsha-btn" aria-label="Shower flowers" title="Shower Flowers">
+    <span class="lotus-icon">🌸</span>
+  </button>
 
   <!-- Language Toggle (Top-Right) -->
   <div class="lang-toggle" aria-label="Language toggle">
@@ -1003,8 +1038,7 @@
 
   <!-- DRAMATIC GLITTER & VELVET CURTAIN OPENING (NO SKIP BUTTON) -->
   <div id="opening-overlay">
-    <div class="curtain-panel curtain-left"></div>
-    <div class="curtain-panel curtain-right"></div>
+    <div class="curtain-panel"></div>
     <canvas id="glitter-canvas"></canvas>
 
     <div class="opening-center" id="open-trigger" role="button" aria-label="Tap to open invitation">
@@ -1146,12 +1180,7 @@
           </div>
         </div>
 
-        <div class="varsha-btn-wrap">
-          <button type="button" class="varsha-btn" id="varsha-btn" aria-label="Shower flowers">
-            <span class="lotus-icon">🌸</span>
-            <span data-en="Shower Flowers (Phoolon Ki Varsha)" data-hi="फूलों की वर्षा करें">Shower Flowers (Phoolon Ki Varsha)</span>
-          </button>
-        </div>
+
       </div>
     </section>
 
@@ -1191,36 +1220,39 @@
       </div>
     </section>
 
-    <!-- 4. Mangal Kshanikayein (Full Schedule from Printed Card) -->
+    <!-- 4. Mangal Kshanikayein (Glam Center-Aligned Schedule) -->
     <section class="velvet-section">
       <div class="letter-card reveal">
-        <div class="letter-eyebrow" data-en="Wedding Itinerary" data-hi="मंगल क्षणिकाएं">Wedding Itinerary</div>
-        <h2 class="serif" style="font-size: 32px; color: var(--ink); margin-bottom: 10px;"
-            data-en="Sunday, 24 January 2027" data-hi="रविवार, 24 जनवरी 2027">Sunday, 24 January 2027</h2>
+        <div class="letter-eyebrow" data-en="✨ Wedding Itinerary ✨" data-hi="✨ मंगल क्षणिकाएं ✨">✨ Wedding Itinerary ✨</div>
+        <div class="day-badge" data-en="Sunday, 24 January 2027" data-hi="रविवार, 24 जनवरी 2027">Sunday, 24 January 2027</div>
 
         <div class="timeline-item">
+          <div class="tl-emoji">🪔</div>
           <div class="tl-time" data-en="9:00 AM" data-hi="प्रातः 9:00 बजे">9:00 AM</div>
           <div class="tl-name" data-en="Chak (Mangalmurti Mangalhari)" data-hi="चाक (मंगलमूर्ति मंगलहारी)">Chak (Mangalmurti Mangalhari)</div>
         </div>
         <div class="timeline-item">
+          <div class="tl-emoji">🌼</div>
           <div class="tl-time" data-en="12:15 PM" data-hi="दोपहर 12:15 बजे">12:15 PM</div>
           <div class="tl-name" data-en="Carnival Haldi (Dil Se Haldi Tak)" data-hi="कार्निवल हल्दी (दिल से हल्दी तक)">Carnival Haldi (Dil Se Haldi Tak)</div>
         </div>
         <div class="timeline-item">
+          <div class="tl-emoji">🎶</div>
           <div class="tl-time" data-en="7:00 PM Onwards" data-hi="संध्या 7:00 बजे से">7:00 PM Onwards</div>
           <div class="tl-name" data-en="Sangeet &amp; DJ Night (Surmay Sham)" data-hi="डी.जे. नाईट (सुरमय शाम)">Sangeet &amp; DJ Night (Surmay Sham)</div>
         </div>
 
         <div class="gold-rule"></div>
 
-        <h2 class="serif" style="font-size: 32px; color: var(--ink); margin-bottom: 10px;"
-            data-en="Monday, 25 January 2027" data-hi="सोमवार, 25 जनवरी 2027">Monday, 25 January 2027</h2>
+        <div class="day-badge" data-en="Monday, 25 January 2027" data-hi="सोमवार, 25 जनवरी 2027">Monday, 25 January 2027</div>
 
         <div class="timeline-item">
+          <div class="tl-emoji">🍽️</div>
           <div class="tl-time" data-en="12:15 PM Onwards" data-hi="दोपहर 12:15 बजे से आपके आगमन तक">12:15 PM Onwards</div>
           <div class="tl-name" data-en="Ashirwad Samaroh &amp; Preetibhoj" data-hi="आशीर्वाद समारोह एवं प्रीतिभोज">Ashirwad Samaroh &amp; Preetibhoj</div>
         </div>
         <div class="timeline-item">
+          <div class="tl-emoji">🔥</div>
           <div class="tl-time" data-en="1:15 PM" data-hi="दोपहर 1:15 बजे">1:15 PM</div>
           <div class="tl-name" data-en="Suron Sang Saat Phere" data-hi="सुरों संग सात फेरे">Suron Sang Saat Phere</div>
         </div>
@@ -1358,7 +1390,8 @@
        ============================================================ */
     const bgMusic = document.getElementById('bg-music');
     const musicBtn = document.getElementById('music-toggle');
-    const SONG_START_SEC = 7;
+    const SONG_START_SEC = 7.0;
+    let songSeeked = false;
 
     function updateMusicBtn() {
       const isMuted = bgMusic.muted || bgMusic.paused;
@@ -1367,73 +1400,96 @@
       musicBtn.setAttribute('title', isMuted ? 'Tap to unmute' : 'Tap to mute');
     }
 
-    // Start playing directly on load in a muted state from the 7th second
-    function startMutedAutoplay() {
-      bgMusic.muted = true;
+    function ensureSevenAndPlay() {
+      bgMusic.muted = false;
       try {
-        if (bgMusic.currentTime < SONG_START_SEC) {
+        if (!songSeeked || bgMusic.currentTime < SONG_START_SEC) {
           bgMusic.currentTime = SONG_START_SEC;
+          songSeeked = true;
         }
       } catch (e) {}
-      bgMusic.play().catch(() => {});
-      updateMusicBtn();
+      bgMusic.play().then(updateMusicBtn).catch(() => {
+        updateMusicBtn();
+      });
     }
 
     bgMusic.addEventListener('loadedmetadata', () => {
-      try { bgMusic.currentTime = SONG_START_SEC; } catch (e) {}
-      startMutedAutoplay();
+      try {
+        bgMusic.currentTime = SONG_START_SEC;
+        songSeeked = true;
+      } catch (e) {}
+      ensureSevenAndPlay();
     });
-    startMutedAutoplay();
+
+    bgMusic.addEventListener('canplay', () => {
+      if (!songSeeked) {
+        try {
+          bgMusic.currentTime = SONG_START_SEC;
+          songSeeked = true;
+        } catch (e) {}
+      }
+    }, { once: true });
+
+    // Try immediate unmuted playback from 7th second
+    ensureSevenAndPlay();
+
+    // Fallback: if browser blocks unmuted autoplay on initial load, start unmuted at 7s on first tap
+    const unlockAudio = () => {
+      if (bgMusic.paused || bgMusic.muted) {
+        ensureSevenAndPlay();
+      }
+    };
+    window.addEventListener('pointerdown', unlockAudio, { once: true });
+    window.addEventListener('touchstart', unlockAudio, { once: true });
 
     function playFromSeven() {
-      try {
-        if (bgMusic.currentTime < SONG_START_SEC) {
-          bgMusic.currentTime = SONG_START_SEC;
-        }
-      } catch (e) {}
-      if (bgMusic.paused) {
-        bgMusic.play().catch(() => {});
-      }
-      updateMusicBtn();
+      ensureSevenAndPlay();
     }
 
     function toggleMusic() {
       if (bgMusic.muted || bgMusic.paused) {
-        bgMusic.muted = false;
-        try {
-          if (bgMusic.currentTime < SONG_START_SEC) {
-            bgMusic.currentTime = SONG_START_SEC;
-          }
-        } catch (e) {}
-        bgMusic.play().catch(() => {});
+        ensureSevenAndPlay();
       } else {
         bgMusic.muted = true;
+        updateMusicBtn();
       }
-      updateMusicBtn();
     }
     musicBtn.addEventListener('click', toggleMusic);
 
-    /* Pouring Flower Petals Shower (triggered on bow tap & date scratch reveal) */
-    function pourFlowers(count = 48) {
+    /* Pouring Real SVG Flowers Shower */
+    function pourFlowers(count = 36) {
       const container = document.getElementById('flower-shower');
-      const colors = [
-        'linear-gradient(135deg, #f3e0ff, #c598e8)',
-        'linear-gradient(135deg, #ffe3ec, #f29bb8)',
-        'linear-gradient(135deg, #fff1c9, #e6b95c)',
-        'linear-gradient(135deg, #e7d1f7, #9e6bc7)'
+      const palettes = [
+        ['#f5e1ff', '#c797eb', '#ffd76b'],
+        ['#ffe0ea', '#f094b4', '#ffe082'],
+        ['#fff3cc', '#e8b954', '#ff9e68'],
+        ['#ebd6fa', '#a56cd1', '#f7e09c']
       ];
       for (let i = 0; i < count; i++) {
-        const petal = document.createElement('div');
-        petal.className = 'shower-petal';
-        petal.style.left = Math.random() * 100 + 'vw';
-        petal.style.background = colors[Math.floor(Math.random() * colors.length)];
-        const dur = 2.8 + Math.random() * 2.6;
-        petal.style.animationDuration = dur + 's';
-        petal.style.animationDelay = (Math.random() * 0.9) + 's';
-        petal.style.setProperty('--drift', (Math.random() * 140 - 70) + 'px');
-        petal.style.setProperty('--spin', (260 + Math.random() * 380) + 'deg');
-        container.appendChild(petal);
-        setTimeout(() => petal.remove(), (dur + 1.2) * 1000);
+        const f = document.createElement('div');
+        f.className = 'shower-flower';
+        const [outer, inner, center] = palettes[Math.floor(Math.random() * palettes.length)];
+        const size = 20 + Math.random() * 14;
+        f.style.width = size + 'px';
+        f.style.height = size + 'px';
+        f.style.left = Math.random() * 100 + 'vw';
+        const dur = 3.2 + Math.random() * 2.8;
+        f.style.animationDuration = dur + 's';
+        f.style.animationDelay = (Math.random() * 0.9) + 's';
+        f.style.setProperty('--drift', (Math.random() * 130 - 65) + 'px');
+        f.style.setProperty('--spin', (240 + Math.random() * 360) + 'deg');
+        f.innerHTML = `<svg viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg">
+          <g transform="translate(18,18)">
+            <ellipse cx="0" cy="-9" rx="5.2" ry="8" fill="${outer}" stroke="${inner}" stroke-width="0.6"/>
+            <ellipse cx="0" cy="-9" rx="5.2" ry="8" fill="${outer}" stroke="${inner}" stroke-width="0.6" transform="rotate(72)"/>
+            <ellipse cx="0" cy="-9" rx="5.2" ry="8" fill="${outer}" stroke="${inner}" stroke-width="0.6" transform="rotate(144)"/>
+            <ellipse cx="0" cy="-9" rx="5.2" ry="8" fill="${outer}" stroke="${inner}" stroke-width="0.6" transform="rotate(216)"/>
+            <ellipse cx="0" cy="-9" rx="5.2" ry="8" fill="${outer}" stroke="${inner}" stroke-width="0.6" transform="rotate(288)"/>
+            <circle cx="0" cy="0" r="3.6" fill="${center}"/>
+          </g>
+        </svg>`;
+        container.appendChild(f);
+        setTimeout(() => f.remove(), (dur + 1.2) * 1000);
       }
     }
 
@@ -1584,14 +1640,14 @@
         openingOverlay.classList.add('done');
         glitterActive = false;
         initScratchCard();
-        // Smooth scroll down into the invitation after opening the seal
-        const targetSection = document.getElementById('invite-letter');
-        if (targetSection) {
-          setTimeout(() => {
-            targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }, 900);
+        // Start continuous butterflies flowing for the entire time on the second page
+        launchButterflies(6);
+        if (!window._butterflyInterval) {
+          window._butterflyInterval = setInterval(() => {
+            launchButterflies(2);
+          }, 2600);
         }
-      }, 1550);
+      }, 1150);
     }
 
     openTrigger.addEventListener('click', openCurtains);
@@ -1799,21 +1855,7 @@
       }
     }
 
-    // Trigger butterflies when scrolling past the scalloped lace divider into the couple's card
-    const laceDivider = document.querySelector('.lace-divider');
-    let butterflyCooldown = false;
-    if (laceDivider) {
-      const bfIo = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting && !butterflyCooldown) {
-            butterflyCooldown = true;
-            launchButterflies(7);
-            setTimeout(() => { butterflyCooldown = false; }, 6000);
-          }
-        });
-      }, { threshold: 0.4 });
-      bfIo.observe(laceDivider);
-    }
+
   </script>
 </body>
 </html>

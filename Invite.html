@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Khushi &amp; Manan — Wedding Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Noto+Serif+Devanagari:wght@400;500;600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #180b24;
+      --bg-plum: #261238;
+      --bg-velvet: #3a1c54;
+      --lilac-soft: #e9dcf5;
+      --lilac-mid: #c39ee3;
+      --lilac-bright: #dfc7f5;
+      --gold: #d4af6a;
+      --gold-light: #f3dfb0;
+      --gold-dark: #9c7737;
+      --ivory: #fcf9f2;
+      --ivory-warm: #f5efe3;
+      --ink: #341d46;
+      --ink-soft: #63447c;
+      --shadow-luxury: 0 24px 60px rgba(10, 4, 18, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Poppins', 'Noto Serif Devanagari', sans-serif;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(164, 114, 212, 0.16), transparent 40%),
+        radial-gradient(circle at 80% 35%, rgba(212, 175, 106, 0.12), transparent 40%),
+        linear-gradient(180deg, #160921 0%, #241036 30%, #1c0c2b 65%, #12061c 100%);
+      color: var(--ivory);
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    body.lang-hi {
+      font-family: 'Noto Serif Devanagari', 'Poppins', serif;
+    }
+
+    body.locked {
+      overflow: hidden;
+      height: 100vh;
+    }
+
+    .serif { font-family: 'Cormorant Garamond', 'Noto Serif Devanagari', serif; }
+    .script { font-family: 'Great Vibes', cursive; }
+
+    /* Fixed Language Toggle */
+    .lang-toggle {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      z-index: 400;
+      display: flex;
+      background: rgba(24, 11, 36, 0.78);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(212, 175, 106, 0.55);
+      border-radius: 999px;
+      padding: 3px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--gold-light);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .lang-btn.active {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #241036;
+      font-weight: 600;
+    }
+
+    /* Ambient Falling Gold Dust & Sparkles Canvas */
+    #ambient-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 6;
+    }
+
+    /* ============================================================
+       DRAMATIC GLITTER & VELVET CURTAIN OPENING (NO SKIP BUTTON)
+       ============================================================ */
+    #opening-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #14081f;
+      transition: opacity 0.9s ease, visibility 0.9s ease;
+    }
+
+    #opening-overlay.done {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* Full-screen dense glitter canvas on opening */
+    #glitter-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* Left & Right Rich Velvet Curtains */
+    .curtain-panel {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 52%;
+      z-index: 1;
+      background:
+        radial-gradient(ellipse at 50% 20%, rgba(195, 158, 227, 0.25), transparent 65%),
+        repeating-linear-gradient(
+          90deg,
+          rgba(16, 6, 26, 0.85) 0%,
+          rgba(69, 34, 102, 0.72) 6%,
+          rgba(116, 67, 158, 0.65) 11%,
+          rgba(42, 18, 66, 0.88) 17%,
+          rgba(16, 6, 26, 0.92) 22%
+        ),
+        linear-gradient(180deg, #1b0a2b 0%, #3d1d59 48%, #160822 100%);
+      box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.72);
+      transition: transform 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    .curtain-left {
+      left: 0;
+      border-right: 1px solid rgba(212, 175, 106, 0.28);
+    }
+
+    .curtain-right {
+      right: 0;
+      border-left: 1px solid rgba(212, 175, 106, 0.28);
+    }
+
+    #opening-overlay.parted .curtain-left {
+      transform: translateX(-104%);
+    }
+
+    #opening-overlay.parted .curtain-right {
+      transform: translateX(104%);
+    }
+
+    /* Center Satin Bow & Scalloped Wax Seal Trigger */
+    .opening-center {
+      position: relative;
+      z-index: 5;
+      text-align: center;
+      padding: 24px;
+      cursor: pointer;
+      user-select: none;
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    #opening-overlay.parted .opening-center {
+      opacity: 0;
+      transform: scale(1.12);
+      pointer-events: none;
+    }
+
+    .opening-blessing {
+      font-family: 'Noto Serif Devanagari', serif;
+      font-size: 13px;
+      letter-spacing: 1px;
+      color: var(--gold-light);
+      text-shadow: 0 2px 14px rgba(0,0,0,0.8);
+      margin-bottom: 10px;
+    }
+
+    .opening-names {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(48px, 12vw, 72px);
+      background: linear-gradient(180deg, #fff8e6 0%, #e7c985 55%, #b88b3f 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 6px 20px rgba(0,0,0,0.75));
+      line-height: 1.05;
+      margin-bottom: 18px;
+    }
+
+    .seal-btn {
+      position: relative;
+      width: 112px;
+      height: 112px;
+      margin: 0 auto 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: floatSeal 3s ease-in-out infinite;
+    }
+
+    @keyframes floatSeal {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .seal-svg {
+      width: 112px;
+      height: 112px;
+      filter: drop-shadow(0 12px 26px rgba(0,0,0,0.65));
+    }
+
+    .tap-label {
+      display: inline-block;
+      font-size: 12px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 175, 106, 0.5);
+      background: rgba(20, 8, 31, 0.65);
+      backdrop-filter: blur(6px);
+      animation: glowPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes glowPulse {
+      0%, 100% { box-shadow: 0 0 12px rgba(212, 175, 106, 0.2); opacity: 0.85; }
+      50% { box-shadow: 0 0 26px rgba(243, 223, 176, 0.55); opacity: 1; }
+    }
+
+    /* ============================================================
+       MAIN INVITATION STAGE
+       ============================================================ */
+    main {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto;
+      padding-bottom: 64px;
+    }
+
+    /* Hero Spotlight Stage (like the sample video) */
+    .stage-hero {
+      position: relative;
+      min-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 72px 24px 54px;
+      text-align: center;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(243, 223, 176, 0.32) 0%, rgba(195, 158, 227, 0.14) 38%, transparent 72%),
+        linear-gradient(180deg, #160821 0%, #2b1340 52%, #1b0c29 100%);
+    }
+
+    /* Volumetric spotlight rays */
+    .stage-hero::before {
+      content: "";
+      position: absolute;
+      top: -10%;
+      left: 50%;
+      width: 160%;
+      height: 110%;
+      transform: translateX(-50%);
+      background: conic-gradient(
+        from 165deg at 50% 0%,
+        transparent 0deg,
+        rgba(243, 223, 176, 0.12) 12deg,
+        transparent 24deg,
+        rgba(243, 223, 176, 0.08) 36deg,
+        transparent 48deg
+      );
+      pointer-events: none;
+    }
+
+    /* Soft side velvet drapes framing the hero */
+    .stage-hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(16, 6, 26, 0.78) 0%, transparent 18%, transparent 82%, rgba(16, 6, 26, 0.78) 100%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+    }
+
+    .invocation-row {
+      font-family: 'Noto Serif Devanagari', serif;
+      font-size: 12px;
+      color: var(--gold-light);
+      letter-spacing: 0.6px;
+      margin-bottom: 10px;
+      opacity: 0.92;
+    }
+
+    .hero-eyebrow {
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--lilac-soft);
+      margin-bottom: 14px;
+    }
+
+    .hero-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(58px, 15vw, 84px);
+      line-height: 1.02;
+      background: linear-gradient(180deg, #fff9ea 0%, #ecd08d 52%, #bc8f3f 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 6px 24px rgba(0, 0, 0, 0.6));
+    }
+
+    .hero-amp {
+      font-size: 0.72em;
+      display: block;
+      margin: -4px 0;
+    }
+
+    .gold-rule {
+      width: 110px;
+      height: 1px;
+      margin: 18px auto;
+      background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+    }
+
+    .hero-sub {
+      font-family: 'Cormorant Garamond', 'Noto Serif Devanagari', serif;
+      font-size: 19px;
+      line-height: 1.5;
+      color: var(--lilac-soft);
+      max-width: 340px;
+      margin: 0 auto 24px;
+    }
+
+    .hero-date-pill {
+      display: inline-block;
+      padding: 10px 22px;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 175, 106, 0.55);
+      background: rgba(24, 10, 36, 0.55);
+      font-family: 'Cormorant Garamond', 'Noto Serif Devanagari', serif;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      color: var(--gold-light);
+    }
+
+    /* Scalloped Lace Divider */
+    .lace-divider {
+      height: 22px;
+      width: 100%;
+      background-image: radial-gradient(circle at 12px 0, transparent 10px, var(--gold) 10.5px, var(--gold) 11.5px, var(--ivory) 12px);
+      background-size: 24px 22px;
+      background-repeat: repeat-x;
+      opacity: 0.96;
+    }
+
+    .lace-divider.flip {
+      transform: rotate(180deg);
+    }
+
+    /* Envelope Letter Card Section (Ivory on Velvet) */
+    .velvet-section {
+      padding: 36px 18px;
+      position: relative;
+    }
+
+    .letter-card {
+      background: linear-gradient(180deg, #fffdf8 0%, var(--ivory-warm) 100%);
+      color: var(--ink);
+      border-radius: 20px;
+      padding: 34px 22px;
+      border: 1px solid rgba(212, 175, 106, 0.7);
+      box-shadow: var(--shadow-luxury), inset 0 0 0 6px rgba(212, 175, 106, 0.12);
+      text-align: center;
+      position: relative;
+    }
+
+    .letter-eyebrow {
+      font-size: 11px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .letter-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: 38px;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+
+    .letter-quote {
+      font-family: 'Cormorant Garamond', 'Noto Serif Devanagari', serif;
+      font-size: 17px;
+      line-height: 1.75;
+      color: var(--ink-soft);
+      margin-bottom: 16px;
+    }
+
+    .mantra-box {
+      font-family: 'Noto Serif Devanagari', serif;
+      font-size: 13px;
+      line-height: 1.8;
+      color: var(--ink);
+      background: rgba(195, 158, 227, 0.14);
+      border: 1px solid rgba(212, 175, 106, 0.45);
+      border-radius: 14px;
+      padding: 14px 12px;
+      margin-top: 12px;
+    }
+
+    /* Couple Details Grid inside Letter */
+    .couple-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      margin-top: 22px;
+    }
+
+    .person-box {
+      padding: 16px 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(212, 175, 106, 0.38);
+    }
+
+    .person-name {
+      font-family: 'Cormorant Garamond', 'Noto Serif Devanagari', serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .person-lineage {
+      font-size: 13.5px;
+      line-height: 1.7;
+      color: var(--ink-soft);
+    }
+
+    /* Single Scratch Card Reveal */
+    .scratch-wrap {
+      position: relative;
+      width: min(100%, 330px);
+      height: 128px;
+      margin: 18px auto 10px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2px solid var(--gold);
+      background: linear-gradient(135deg, #fffdf9, #f2e8fa);
+      box-shadow: 0 10px 26px rgba(52, 29, 70, 0.18);
+    }
+
+    .scratch-underlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink);
+      padding: 10px;
+    }
+
+    .scratch-date {
+      font-family: 'Cormorant Garamond', 'Noto Serif Devanagari', serif;
+      font-size: 28px;
+      font-weight: 700;
+    }
+
+    .scratch-sub {
+      font-size: 12.5px;
+      color: var(--gold-dark);
+      margin-top: 3px;
+    }
+
+    #scratch-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: crosshair;
+      transition: opacity 0.6s ease;
+    }
+
+    .scratch-hint {
+      font-size: 12px;
+      color: var(--ink-soft);
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 18px;
+      opacity: 0.25;
+      transform: translateY(6px);
+      transition: all 0.7s ease;
+    }
+
+    .countdown-grid.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .cd-box {
+      background: linear-gradient(180deg, #2b1340, #1c0c2b);
+      border: 1px solid rgba(212, 175, 106, 0.5);
+      border-radius: 12px;
+      padding: 10px 4px;
+      color: var(--gold-light);
+    }
+
+    .cd-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .cd-lbl {
+      font-size: 9.5px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--lilac-soft);
+      margin-top: 4px;
+    }
+
+    /* Timeline & Event Video Cards */
+    .timeline-item {
+      text-align: left;
+      padding: 14px 12px;
+      border-left: 2px solid var(--gold);
+      margin: 14px 0 14px 8px;
+      background: rgba(195, 158, 227, 0.08);
+      border-radius: 0 12px 12px 0;
+    }
+
+    .tl-time {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--gold-dark);
+      letter-spacing: 0.6px;
+    }
+
+    .tl-name {
+      font-family: 'Cormorant Garamond', 'Noto Serif Devanagari', serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .tl-desc {
+      font-size: 13px;
+      color: var(--ink-soft);
+    }
+
+    .event-video-card {
+      background: linear-gradient(160deg, rgba(58, 28, 84, 0.92), rgba(28, 12, 43, 0.96));
+      border: 1px solid rgba(212, 175, 106, 0.45);
+      border-radius: 22px;
+      padding: 24px 16px;
+      box-shadow: var(--shadow-luxury);
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .ev-title {
+      font-family: 'Cormorant Garamond', 'Noto Serif Devanagari', serif;
+      font-size: 30px;
+      font-weight: 700;
+      color: var(--gold-light);
+    }
+
+    .ev-meta {
+      font-size: 13px;
+      color: var(--lilac-soft);
+      margin: 4px 0 14px;
+    }
+
+    .video-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      max-height: 520px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #12061c;
+      border: 1px solid rgba(212, 175, 106, 0.4);
+    }
+
+    .video-frame iframe,
+    .video-frame video {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      object-fit: cover;
+      display: block;
+    }
+
+    .ev-note {
+      font-size: 13.5px;
+      color: var(--lilac-soft);
+      margin-top: 12px;
+      line-height: 1.6;
+    }
+
+    /* Family Listings Card */
+    .family-block {
+      text-align: center;
+      padding: 12px 0;
+      border-bottom: 1px dashed rgba(212, 175, 106, 0.45);
+    }
+
+    .family-block:last-child { border-bottom: none; }
+
+    .fam-heading {
+      font-family: 'Cormorant Garamond', 'Noto Serif Devanagari', serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--gold-dark);
+      margin-bottom: 4px;
+    }
+
+    .fam-names {
+      font-size: 13.5px;
+      line-height: 1.75;
+      color: var(--ink);
+    }
+
+    /* Venue Card */
+    .venue-card {
+      background: linear-gradient(160deg, #2b1340 0%, #170922 100%);
+      border: 1px solid rgba(212, 175, 106, 0.55);
+      border-radius: 22px;
+      padding: 32px 22px;
+      text-align: center;
+      box-shadow: var(--shadow-luxury);
+    }
+
+    .venue-title {
+      font-family: 'Cormorant Garamond', 'Noto Serif Devanagari', serif;
+      font-size: 32px;
+      color: var(--gold-light);
+      margin: 6px 0 8px;
+    }
+
+    .venue-addr {
+      font-size: 14px;
+      color: var(--lilac-soft);
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .gold-btn {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 55%, var(--gold-dark) 100%);
+      color: #241036;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 13px;
+      letter-spacing: 0.8px;
+      padding: 13px 28px;
+      border-radius: 999px;
+      box-shadow: 0 10px 26px rgba(212, 175, 106, 0.35);
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.85s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px 16px 40px;
+      color: var(--gold-light);
+      font-family: 'Cormorant Garamond', 'Noto Serif Devanagari', serif;
+      font-size: 18px;
+      opacity: 0.9;
+    }
+  </style>
+</head>
+<body class="locked">
+
+  <!-- Language Toggle -->
+  <div class="lang-toggle" aria-label="Language toggle">
+    <button class="lang-btn active" id="btn-en" type="button">EN</button>
+    <button class="lang-btn" id="btn-hi" type="button">हिंदी</button>
+  </div>
+
+  <!-- Continuous Ambient Gold Dust / Sparkles -->
+  <canvas id="ambient-canvas"></canvas>
+
+  <!-- DRAMATIC GLITTER & VELVET CURTAIN OPENING (NO SKIP BUTTON) -->
+  <div id="opening-overlay">
+    <div class="curtain-panel curtain-left"></div>
+    <div class="curtain-panel curtain-right"></div>
+    <canvas id="glitter-canvas"></canvas>
+
+    <div class="opening-center" id="open-trigger" role="button" aria-label="Tap to open invitation">
+      <div class="opening-blessing">।। श्री महावीराय नमः ।। • जय जिनेन्द्र !</div>
+      <div class="opening-names">Khushi &amp; Manan</div>
+
+      <div class="seal-btn">
+        <!-- Scalloped Wax Seal + Satin Ribbon SVG -->
+        <svg class="seal-svg" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="waxGrad" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#f7e6bd"/>
+              <stop offset="48%" stop-color="#d4af6a"/>
+              <stop offset="85%" stop-color="#9e7634"/>
+              <stop offset="100%" stop-color="#6f4f1c"/>
+            </radialGradient>
+            <linearGradient id="ribbonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#e5cdf7"/>
+              <stop offset="50%" stop-color="#b486da"/>
+              <stop offset="100%" stop-color="#7c4ba8"/>
+            </linearGradient>
+          </defs>
+          <!-- Flowing ribbon bow loops -->
+          <path d="M58 62 C24 38, 6 52, 20 74 C30 88, 50 74, 58 64 Z" fill="url(#ribbonGrad)" opacity="0.95"/>
+          <path d="M62 62 C96 38, 114 52, 100 74 C90 88, 70 74, 62 64 Z" fill="url(#ribbonGrad)" opacity="0.95"/>
+          <!-- Ribbon tails -->
+          <path d="M54 70 L32 108 L44 102 L48 112 L59 74 Z" fill="url(#ribbonGrad)"/>
+          <path d="M66 70 L88 108 L76 102 L72 112 L61 74 Z" fill="url(#ribbonGrad)"/>
+          <!-- Organic scalloped wax seal -->
+          <path d="M60 18 C70 16, 78 21, 86 27 C95 34, 101 44, 100 56 C102 67, 97 78, 89 87 C80 96, 70 100, 58 99 C47 101, 36 96, 28 87 C20 78, 17 67, 19 56 C17 44, 23 33, 32 26 C40 20, 50 16, 60 18 Z" fill="url(#waxGrad)"/>
+          <circle cx="60" cy="59" r="31" fill="none" stroke="#fff3d1" stroke-opacity="0.55" stroke-width="1.5"/>
+          <text x="60" y="65" text-anchor="middle" fill="#fffaf0" font-family="Cormorant Garamond, serif" font-size="22" font-weight="700" letter-spacing="1">K&amp;M</text>
+        </svg>
+      </div>
+
+      <div class="tap-label" data-en="Tap the seal to open" data-hi="खोलने के लिए मुहर पर टैप करें">Tap the seal to open</div>
+    </div>
+  </div>
+
+  <!-- MAIN INVITATION -->
+  <main>
+    <!-- 1. Dramatic Spotlight Hero -->
+    <section class="stage-hero">
+      <div class="hero-inner">
+        <div class="invocation-row">।। श्री महावीराय नमः ।। &nbsp;|&nbsp; ।। श्री सिद्धी विनायक नमः ।। &nbsp;|&nbsp; ।। श्री गौतम गजधराय नमः ।।</div>
+        <div class="hero-eyebrow" data-en="With the blessings of our families" data-hi="परिवार के आशीर्वाद से">With the blessings of our families</div>
+        <h1 class="hero-title">Khushi <span class="hero-amp">&amp;</span> Manan</h1>
+        <div class="gold-rule"></div>
+        <p class="hero-sub"
+           data-en="Together with the Chhajed &amp; Khemsara families, we joyfully invite you to celebrate the beginning of our forever."
+           data-hi="माँ भुवाल के आशीर्वाद से छाजेड़ एवं खेमसरा परिवार आपको खुशी और मनन के मंगल परिणय में सादर आमंत्रित करते हैं।">
+          Together with the Chhajed &amp; Khemsara families, we joyfully invite you to celebrate the beginning of our forever.
+        </p>
+        <div class="hero-date-pill" data-en="24 &amp; 25 January 2027 • Jaora" data-hi="24 एवं 25 जनवरी 2027 • जावरा">24 &amp; 25 January 2027 • Jaora</div>
+      </div>
+    </section>
+
+    <div class="lace-divider"></div>
+
+    <!-- 2. Paper Invite Blessings & Couple Details -->
+    <section class="velvet-section">
+      <div class="letter-card reveal">
+        <div class="letter-eyebrow" data-en="Dear Family &amp; Friends" data-hi="स्नेही स्वजन">Dear Family &amp; Friends</div>
+        <div class="letter-title">Jainam Jayati Shasanam</div>
+        <p class="letter-quote"
+           data-en="By the grace of Maa Bhuwal, this is the world of Deepchandji &amp; Surajbai, the family of Sagarmalji &amp; Sohanben. Prafull &amp; Manisha warmly request you to accept the invitation of the Chhajed family and grace Khushi's wedding with your family."
+           data-hi="माँ भुवाल का है यह उपकार, दीपचंदजी – सूरजबाई का है यह संसार, सागरमलजी – सोहनबेन का है यह परिवार, प्रफुल्ल – मनीषा करते है यह मनुहार, छाजेड़ परिवार का आमंत्रण करो स्वीकार, खुशी की शादी में पधारो सा. सपरिवार....">
+          By the grace of Maa Bhuwal, this is the world of Deepchandji &amp; Surajbai, the family of Sagarmalji &amp; Sohanben. Prafull &amp; Manisha warmly request you to accept the invitation of the Chhajed family and grace Khushi's wedding with your family.
+        </p>
+
+        <div class="mantra-box">
+          ।। श्री भुवाल माताय नमः ।। &nbsp;•&nbsp; ।। श्री कुल देवताय नमः ।। &nbsp;•&nbsp; ।। श्री महा कालीका माताय नमः ।।<br>
+          मंगलम् भगवान वीरो, मंगलम् गौतम प्रभु । मंगलम् स्थूलि भद्राद्यो, जैन धर्मोस्तु मंगलम् ।।
+        </div>
+
+        <div class="couple-grid">
+          <div class="person-box">
+            <div class="person-name" data-en="Sau. Kan. Khushi" data-hi="सौ. कां. खुशी">Sau. Kan. Khushi</div>
+            <div class="person-lineage"
+                 data-en="Granddaughter of Late Shri Sagarmalji – Smt. Sohanben Chhajed | Daughter of Prafullkumar – Sau. Manisha Chhajed | Limdi (Gujarat)"
+                 data-hi="सुपौत्री : स्व. श्री सागरमलजी – श्रीमती सोहनबेन छाजेड़ | सुपुत्री : प्रफुल्लकुमार – सौ. मनीषा छाजेड़ | लीमड़ी (गुजरात)">
+              Granddaughter of Late Shri Sagarmalji – Smt. Sohanben Chhajed<br>
+              Daughter of Prafullkumar – Sau. Manisha Chhajed<br>
+              Limdi (Gujarat)
+            </div>
+          </div>
+
+          <div class="person-box">
+            <div class="person-name" data-en="Chi. Manan" data-hi="चि. मनन">Chi. Manan</div>
+            <div class="person-lineage"
+                 data-en="Grandson of Late Shri Hasmukhlalji – Smt. Manoramaben Khemsara | Son of Shri Pankajkumarji – Sau. Sapnaji Khemsara | Limdi (Gujarat)"
+                 data-hi="सुपौत्र : स्व. श्रीमान् हसमुखलालजी – श्रीमती मनोरमाबेन खेमसरा | सुपुत्र : श्रीमान् पंकजकुमारजी – सौ. सपनाजी खेमसरा | लीमड़ी (गुजरात)">
+              Grandson of Late Shri Hasmukhlalji – Smt. Manoramaben Khemsara<br>
+              Son of Shri Pankajkumarji – Sau. Sapnaji Khemsara<br>
+              Limdi (Gujarat)
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Single Scratch-Card Save The Date + Live Countdown -->
+    <section class="velvet-section">
+      <div class="letter-card reveal">
+        <div class="letter-eyebrow" data-en="Save The Date" data-hi="तारीख सहेजें">Save The Date</div>
+        <h2 class="serif" style="font-size: 30px; color: var(--ink);"
+            data-en="Scratch to Reveal" data-hi="तारीख देखने के लिए स्क्रैच करें">Scratch to Reveal</h2>
+
+        <div class="scratch-wrap">
+          <div class="scratch-underlay">
+            <div class="scratch-date" data-en="24 &amp; 25 Jan 2027" data-hi="24 एवं 25 जनवरी 2027">24 &amp; 25 Jan 2027</div>
+            <div class="scratch-sub" data-en="Ambika Resort, Jaora" data-hi="अंबिका रिसोर्ट, जावरा">Ambika Resort, Jaora</div>
+          </div>
+          <canvas id="scratch-canvas"></canvas>
+        </div>
+        <p class="scratch-hint" id="scratch-hint"
+           data-en="Rub the gold foil above to reveal the dates &amp; start the sparkle"
+           data-hi="तारीख देखने के लिए ऊपर गोल्ड फॉइल को स्क्रैच करें">
+          Rub the gold foil above to reveal the dates &amp; start the sparkle
+        </p>
+
+        <div class="countdown-grid" id="countdown-grid">
+          <div class="cd-box"><div class="cd-num" id="cd-days">--</div><div class="cd-lbl" data-en="Days" data-hi="दिन">Days</div></div>
+          <div class="cd-box"><div class="cd-num" id="cd-hours">--</div><div class="cd-lbl" data-en="Hours" data-hi="घंटे">Hours</div></div>
+          <div class="cd-box"><div class="cd-num" id="cd-mins">--</div><div class="cd-lbl" data-en="Mins" data-hi="मिनट">Mins</div></div>
+          <div class="cd-box"><div class="cd-num" id="cd-secs">--</div><div class="cd-lbl" data-en="Secs" data-hi="सेकंड">Secs</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Mangal Kshanikayein (Full Schedule from Printed Card) -->
+    <section class="velvet-section">
+      <div class="letter-card reveal">
+        <div class="letter-eyebrow" data-en="Wedding Itinerary" data-hi="मंगल क्षणिकाएं">Wedding Itinerary</div>
+        <h2 class="serif" style="font-size: 32px; color: var(--ink); margin-bottom: 10px;"
+            data-en="Sunday, 24 January 2027" data-hi="रविवार, 24 जनवरी 2027">Sunday, 24 January 2027</h2>
+
+        <div class="timeline-item">
+          <div class="tl-time" data-en="9:00 AM" data-hi="प्रातः 9:00 बजे">9:00 AM</div>
+          <div class="tl-name" data-en="Chak (Mangalmurti Mangalhari)" data-hi="चाक (मंगलमूर्ति मंगलहारी)">Chak (Mangalmurti Mangalhari)</div>
+        </div>
+        <div class="timeline-item">
+          <div class="tl-time" data-en="12:15 PM" data-hi="दोपहर 12:15 बजे">12:15 PM</div>
+          <div class="tl-name" data-en="Carnival Haldi (Dil Se Haldi Tak)" data-hi="कार्निवल हल्दी (दिल से हल्दी तक)">Carnival Haldi (Dil Se Haldi Tak)</div>
+        </div>
+        <div class="timeline-item">
+          <div class="tl-time" data-en="7:00 PM Onwards" data-hi="संध्या 7:00 बजे से">7:00 PM Onwards</div>
+          <div class="tl-name" data-en="Sangeet &amp; DJ Night (Surmay Sham)" data-hi="डी.जे. नाईट (सुरमय शाम)">Sangeet &amp; DJ Night (Surmay Sham)</div>
+        </div>
+
+        <div class="gold-rule"></div>
+
+        <h2 class="serif" style="font-size: 32px; color: var(--ink); margin-bottom: 10px;"
+            data-en="Monday, 25 January 2027" data-hi="सोमवार, 25 जनवरी 2027">Monday, 25 January 2027</h2>
+
+        <div class="timeline-item">
+          <div class="tl-time" data-en="12:15 PM Onwards" data-hi="दोपहर 12:15 बजे से आपके आगमन तक">12:15 PM Onwards</div>
+          <div class="tl-name" data-en="Ashirwad Samaroh &amp; Preetibhoj" data-hi="आशीर्वाद समारोह एवं प्रीतिभोज">Ashirwad Samaroh &amp; Preetibhoj</div>
+        </div>
+        <div class="timeline-item">
+          <div class="tl-time" data-en="1:15 PM" data-hi="दोपहर 1:15 बजे">1:15 PM</div>
+          <div class="tl-name" data-en="Suron Sang Saat Phere" data-hi="सुरों संग सात फेरे">Suron Sang Saat Phere</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Three Inline Autoplaying Cloudinary Video Cards -->
+    <section class="velvet-section">
+      <div class="event-video-card reveal">
+        <div class="hero-eyebrow" data-en="Celebration I" data-hi="समारोह १">Celebration I</div>
+        <h3 class="ev-title" data-en="Carnival Haldi" data-hi="कार्निवल हल्दी">Carnival Haldi</h3>
+        <div class="ev-meta" data-en="24 January 2027 • 12:15 PM" data-hi="24 जनवरी 2027 • दोपहर 12:15 बजे">24 January 2027 • 12:15 PM</div>
+        <div class="video-frame" id="video-haldi"></div>
+        <p class="ev-note" data-en="Sunshine, marigolds, laughter, and hues of joy." data-hi="धूप, गेंदे के फूल, हंसी और खुशियों के रंग।">Sunshine, marigolds, laughter, and hues of joy.</p>
+      </div>
+
+      <div class="event-video-card reveal">
+        <div class="hero-eyebrow" data-en="Celebration II" data-hi="समारोह २">Celebration II</div>
+        <h3 class="ev-title" data-en="Sangeet &amp; DJ Night" data-hi="संगीत एवं डीजे नाइट">Sangeet &amp; DJ Night</h3>
+        <div class="ev-meta" data-en="24 January 2027 • 7:00 PM Onwards" data-hi="24 जनवरी 2027 • संध्या 7:00 बजे से">24 January 2027 • 7:00 PM Onwards</div>
+        <div class="video-frame" id="video-sangeet"></div>
+        <p class="ev-note" data-en="An evening of music, dance, and sparkling memories." data-hi="संगीत, नृत्य और यादगार पलों की एक शाम।">An evening of music, dance, and sparkling memories.</p>
+      </div>
+
+      <div class="event-video-card reveal">
+        <div class="hero-eyebrow" data-en="Celebration III" data-hi="समारोह ३">Celebration III</div>
+        <h3 class="ev-title" data-en="Saat Phere" data-hi="सात फेरे">Saat Phere</h3>
+        <div class="ev-meta" data-en="25 January 2027 • 1:15 PM" data-hi="25 जनवरी 2027 • दोपहर 1:15 बजे">25 January 2027 • 1:15 PM</div>
+        <div class="video-frame" id="video-phere"></div>
+        <p class="ev-note" data-en="Seven sacred vows around the holy fire, binding two souls for eternity." data-hi="पवित्र अग्नि के सात फेरे, दो आत्माओं का अनंत बंधन।">Seven sacred vows around the holy fire, binding two souls for eternity.</p>
+      </div>
+    </section>
+
+    <!-- 6. Complete Family Listings from Printed Card -->
+    <section class="velvet-section">
+      <div class="letter-card reveal">
+        <div class="letter-eyebrow" data-en="With Love &amp; Regards" data-hi="स्नेह एवं सम्मान सहित">With Love &amp; Regards</div>
+
+        <div class="family-block">
+          <div class="fam-heading">दिव्य आशीष (Heavenly Blessings)</div>
+          <div class="fam-names">स्व. श्रीमती सूरजबेन – स्व. श्री दीपचंदजी छाजेड़, स्व. श्रीमती सोहनबेन – स्व. श्री सागरमलजी छाजेड़, स्व. श्रीमती मंजुलाबेन – स्व. श्री अशोककुमारजी छाजेड़</div>
+        </div>
+
+        <div class="family-block">
+          <div class="fam-heading">करबद्ध कुल स्तंभ (Chhajed Family)</div>
+          <div class="fam-names">बसंतीलाल, मणीलाल, राजेन्द्रकुमार, सुनीलकुमार, सुधीरकुमार, मनीषकुमार, हेमन्तकुमार, मनोजकुमार, मयुषकुमार, मिलन, मेहुल एवं समस्त छाजेड़ परिवार</div>
+        </div>
+
+        <div class="family-block">
+          <div class="fam-heading">सौरभ श्रृंगार</div>
+          <div class="fam-names">स्व. श्रीमती सरोजबाला – इन्दरमलजी मुथा, सौ. मंजुश्री – चन्द्रशेखरजी नांदेचा, स्व. श्रीमती आशा – रजनीकांतजी कर्नावट, सौ. प्रवीणा – प्रमोदजी चिप्पड़, सौ. अंगुरबाला – शैलेषजी सेठिया</div>
+        </div>
+
+        <div class="family-block">
+          <div class="fam-heading">विनीत (Vineet)</div>
+          <div class="fam-names">प्रफुल्लकुमार – सौ. मनीषा छाजेड़, दीप एवं सूरज छाजेड़</div>
+        </div>
+
+        <div class="family-block">
+          <div class="fam-heading">स्वागतातुर (Swagatatoor)</div>
+          <div class="fam-names">विकास – सौ. निशा छाजेड़, वैभव – सौ. पायल छाजेड़</div>
+        </div>
+
+        <div class="family-block">
+          <div class="fam-heading">राह निहारते (Eagerly Awaiting)</div>
+          <div class="fam-names">सौ. सुरभी – उमंगजी खेमसरा</div>
+        </div>
+
+        <div class="family-block">
+          <div class="fam-heading">बाल मनुहार (Little Hosts)</div>
+          <div class="fam-names">नन्हें-मुन्हें सितारे है, खुशियों के से सहारे है, सब के प्यारे स्वागतकर्ता हमारे है – निरवि, विरांश, आर्विक, विहाना, निविशा</div>
+        </div>
+
+        <div class="family-block">
+          <div class="fam-heading">ननिहाल पक्ष (Maternal Family)</div>
+          <div class="fam-names">श्रीमान् निर्मलकुमारजी, अजयजी, अतुलजी, महावीरजी, विजयजी, भावेशजी, संदीपजी, दर्शनजी, तरणजी, देव, तीर्थ एवं समस्त तांतेड़ परिवार, सूरत (गुजरात)</div>
+        </div>
+
+        <div class="family-block">
+          <div class="fam-heading">समधी प्रवर (Khemsara Family)</div>
+          <div class="fam-names">श्रीमान् मनोहरलालजी, ललितकुमारजी, पंकजकुमारजी, अंकुरकुमारजी, उमंगकुमारजी, निरलजी, कशिशजी, मौलिकजी, मंत्रजी, मंथनजी, आर्विकजी एवं समस्त खेमसरा परिवार, लीमड़ी (गुजरात)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Venue Card -->
+    <section class="velvet-section">
+      <div class="venue-card reveal">
+        <div class="hero-eyebrow" data-en="Venue" data-hi="विवाह स्थल">Venue</div>
+        <h2 class="venue-title" data-en="Ambika Resort, Jaora" data-hi="अंबिका रिसोर्ट, जावरा">Ambika Resort, Jaora</h2>
+        <p class="venue-addr"
+           data-en="Lalkheda Road, Bypass, Jaora, Madhya Pradesh"
+           data-hi="अंबिका रिसोर्ट, लालखेड़ा रोड़, बायपास, जावरा (मध्य प्रदेश)">
+          Lalkheda Road, Bypass, Jaora, Madhya Pradesh
+        </p>
+        <a class="gold-btn"
+           href="https://www.google.com/maps/search/?api=1&query=Ambika+Resort+Lalkheda+Road+Bypass+Jaora"
+           target="_blank" rel="noopener noreferrer"
+           data-en="Get Directions" data-hi="गूगल मैप्स पर देखें">
+          Get Directions
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer data-en="With love, Khushi &amp; Manan" data-hi="सप्रेम, खुशी एवं मनन">
+    With love, Khushi &amp; Manan
+  </footer>
+
+  <script>
+    /* ============================================================
+       EASY MEDIA CONFIG
+       Swap any URL below with a direct public .mp4 link for fastest
+       guaranteed mobile autoplay via <video autoplay muted loop playsinline>.
+       ============================================================ */
+    const MEDIA_CONFIG = {
+      haldi: "https://player.cloudinary.com/embed/?cloud_name=tiwhmdbf&public_id=authenticated_video_d31df7e1ea830352a54fa9c4a9c2222ede7c26f59afa6922329415aa0790cfc6&autoplay=true&muted=true&loop=true&controls=false",
+      sangeet: "https://player.cloudinary.com/embed/?cloud_name=tiwhmdbf&public_id=authenticated_video_8c8f2146632082e7bb73439b89b5a803bc4836be366f1fc72fe30d66d350f29b&autoplay=true&muted=true&loop=true&controls=false",
+      phere: "https://player.cloudinary.com/embed/?cloud_name=tiwhmdbf&public_id=authenticated_video_f602f24e0d89e7867b134723b494cd9dc7f8d84c92c6b2ed13bfe970f74e4377&autoplay=true&muted=true&loop=true&controls=false"
+    };
+
+    function mountVideo(containerId, url) {
+      const box = document.getElementById(containerId);
+      if (!box || box.dataset.mounted) return;
+      box.dataset.mounted = "1";
+      if (/\.mp4(\?|$)/i.test(url)) {
+        box.innerHTML = `<video src="${url}" autoplay muted loop playsinline preload="auto"></video>`;
+      } else {
+        box.innerHTML = `<iframe src="${url}" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen title="${containerId}"></iframe>`;
+      }
+    }
+
+    /* ============================================================
+       OPENING GLITTER CURTAIN CANVAS (Dense Dramatic Shimmer)
+       ============================================================ */
+    const glitterCanvas = document.getElementById('glitter-canvas');
+    const gCtx = glitterCanvas.getContext('2d');
+    let gParticles = [];
+    let glitterActive = true;
+
+    function resizeGlitter() {
+      glitterCanvas.width = window.innerWidth;
+      glitterCanvas.height = window.innerHeight;
+    }
+    resizeGlitter();
+    window.addEventListener('resize', resizeGlitter);
+
+    for (let i = 0; i < 220; i++) {
+      gParticles.push({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        r: Math.random() * 2.2 + 0.6,
+        phase: Math.random() * Math.PI * 2,
+        speed: 0.03 + Math.random() * 0.07,
+        hue: Math.random() > 0.35 ? '#f5dca2' : '#e6cef8'
+      });
+    }
+
+    function drawGlitter() {
+      if (!glitterActive) return;
+      gCtx.clearRect(0, 0, glitterCanvas.width, glitterCanvas.height);
+      for (const p of gParticles) {
+        p.phase += p.speed;
+        const alpha = 0.25 + 0.75 * Math.abs(Math.sin(p.phase));
+        gCtx.save();
+        gCtx.globalAlpha = alpha;
+        gCtx.fillStyle = p.hue;
+        gCtx.beginPath();
+        gCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        gCtx.fill();
+        if (alpha > 0.85 && p.r > 1.5) {
+          gCtx.strokeStyle = '#fff9e8';
+          gCtx.lineWidth = 0.8;
+          gCtx.beginPath();
+          gCtx.moveTo(p.x - p.r * 2.8, p.y);
+          gCtx.lineTo(p.x + p.r * 2.8, p.y);
+          gCtx.moveTo(p.x, p.y - p.r * 2.8);
+          gCtx.lineTo(p.x, p.y + p.r * 2.8);
+          gCtx.stroke();
+        }
+        gCtx.restore();
+      }
+      requestAnimationFrame(drawGlitter);
+    }
+    drawGlitter();
+
+    /* ============================================================
+       AMBIENT FALLING SPARKLES & GOLD DUST
+       ============================================================ */
+    const ambCanvas = document.getElementById('ambient-canvas');
+    const aCtx = ambCanvas.getContext('2d');
+    let aParticles = [];
+
+    function resizeAmbient() {
+      ambCanvas.width = window.innerWidth;
+      ambCanvas.height = window.innerHeight;
+    }
+    resizeAmbient();
+    window.addEventListener('resize', resizeAmbient);
+
+    for (let i = 0; i < 65; i++) {
+      aParticles.push({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        r: Math.random() * 2 + 0.8,
+        vy: 0.35 + Math.random() * 0.75,
+        vx: (Math.random() - 0.5) * 0.35,
+        a: 0.25 + Math.random() * 0.65,
+        phase: Math.random() * Math.PI * 2,
+        color: Math.random() > 0.4 ? '#f3dfb0' : '#d9b8f5'
+      });
+    }
+
+    function drawAmbient() {
+      aCtx.clearRect(0, 0, ambCanvas.width, ambCanvas.height);
+      for (const p of aParticles) {
+        p.y += p.vy;
+        p.x += p.vx + Math.sin(p.phase) * 0.18;
+        p.phase += 0.025;
+        if (p.y > ambCanvas.height + 10) {
+          p.y = -10;
+          p.x = Math.random() * ambCanvas.width;
+        }
+        aCtx.save();
+        aCtx.globalAlpha = p.a * (0.6 + 0.4 * Math.sin(p.phase * 2));
+        aCtx.fillStyle = p.color;
+        aCtx.beginPath();
+        aCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        aCtx.fill();
+        aCtx.restore();
+      }
+      requestAnimationFrame(drawAmbient);
+    }
+    drawAmbient();
+
+    /* Burst effect on reveal */
+    function burstSparkles(cx, cy) {
+      for (let i = 0; i < 40; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 1.5 + Math.random() * 4.5;
+        aParticles.push({
+          x: cx,
+          y: cy,
+          r: 1.4 + Math.random() * 2.4,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 1.2,
+          a: 1,
+          phase: 0,
+          color: Math.random() > 0.35 ? '#fff2c9' : '#dfbfff'
+        });
+      }
+      if (aParticles.length > 160) aParticles.splice(65, 40);
+    }
+
+    /* ============================================================
+       OPENING CURTAIN TRIGGER (NO SKIP BUTTON)
+       ============================================================ */
+    const openingOverlay = document.getElementById('opening-overlay');
+    const openTrigger = document.getElementById('open-trigger');
+    let opened = false;
+
+    function openCurtains() {
+      if (opened) return;
+      opened = true;
+      burstSparkles(window.innerWidth / 2, window.innerHeight / 2);
+      openingOverlay.classList.add('parted');
+      document.body.classList.remove('locked');
+      setTimeout(() => {
+        openingOverlay.classList.add('done');
+        glitterActive = false;
+        initScratchCard();
+      }, 1550);
+    }
+
+    openTrigger.addEventListener('click', openCurtains);
+    openingOverlay.addEventListener('click', openCurtains);
+
+    /* ============================================================
+       LANGUAGE TOGGLE (EN / हिंदी)
+       ============================================================ */
+    const btnEn = document.getElementById('btn-en');
+    const btnHi = document.getElementById('btn-hi');
+    function setLang(lang) {
+      const isHi = lang === 'hi';
+      document.body.classList.toggle('lang-hi', isHi);
+      btnEn.classList.toggle('active', !isHi);
+      btnHi.classList.toggle('active', isHi);
+      document.querySelectorAll('[data-en][data-hi]').forEach(el => {
+        el.innerHTML = isHi ? el.dataset.hi : el.dataset.en;
+      });
+    }
+    btnEn.addEventListener('click', () => setLang('en'));
+    btnHi.addEventListener('click', () => setLang('hi'));
+
+    /* ============================================================
+       SINGLE SCRATCH CARD REVEAL
+       ============================================================ */
+    let scratchInit = false;
+    let revealed = false;
+
+    function initScratchCard() {
+      if (scratchInit) return;
+      scratchInit = true;
+      const canvas = document.getElementById('scratch-canvas');
+      const rect = canvas.getBoundingClientRect();
+      canvas.width = rect.width;
+      canvas.height = rect.height;
+      const ctx = canvas.getContext('2d');
+
+      const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+      grad.addColorStop(0, '#c69e54');
+      grad.addColorStop(0.5, '#f4dfa9');
+      grad.addColorStop(1, '#aa7e36');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = '#341d46';
+      ctx.font = '600 15px Poppins, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('Scratch Here ✨', canvas.width / 2, canvas.height / 2);
+
+      let drawing = false;
+      function getPos(e) {
+        const r = canvas.getBoundingClientRect();
+        const t = e.touches ? e.touches[0] : e;
+        return { x: t.clientX - r.left, y: t.clientY - r.top };
+      }
+
+      function scratch(e) {
+        if (!drawing || revealed) return;
+        e.preventDefault();
+        const { x, y } = getPos(e);
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.beginPath();
+        ctx.arc(x, y, 26, 0, Math.PI * 2);
+        ctx.fill();
+        checkReveal();
+      }
+
+      function checkReveal() {
+        const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+        let cleared = 0;
+        const total = data.length / 4;
+        for (let i = 3; i < data.length; i += 16) {
+          if (data[i] === 0) cleared++;
+        }
+        if (cleared / (total / 4) > 0.34) {
+          revealed = true;
+          canvas.style.opacity = '0';
+          setTimeout(() => { canvas.style.display = 'none'; }, 600);
+          document.getElementById('countdown-grid').classList.add('revealed');
+          document.getElementById('scratch-hint').style.opacity = '0';
+          const box = canvas.getBoundingClientRect();
+          burstSparkles(box.left + box.width / 2, box.top + box.height / 2);
+        }
+      }
+
+      canvas.addEventListener('mousedown', () => drawing = true);
+      window.addEventListener('mouseup', () => drawing = false);
+      canvas.addEventListener('mousemove', scratch);
+      canvas.addEventListener('touchstart', (e) => { drawing = true; scratch(e); }, { passive: false });
+      window.addEventListener('touchend', () => drawing = false);
+      canvas.addEventListener('touchmove', scratch, { passive: false });
+    }
+
+    /* ============================================================
+       COUNTDOWN TO 24 JAN 2027
+       ============================================================ */
+    const targetTime = new Date('2027-01-24T00:00:00+05:30').getTime();
+    function updateCountdown() {
+      const diff = Math.max(0, targetTime - Date.now());
+      document.getElementById('cd-days').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+      document.getElementById('cd-hours').textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
+      document.getElementById('cd-mins').textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+      document.getElementById('cd-secs').textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    /* ============================================================
+       SCROLL REVEALS & LAZY AUTOPLAY VIDEO MOUNTING
+       ============================================================ */
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+        }
+      });
+    }, { threshold: 0.14 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    const vidIo = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          if (entry.target.id === 'video-haldi') mountVideo('video-haldi', MEDIA_CONFIG.haldi);
+          if (entry.target.id === 'video-sangeet') mountVideo('video-sangeet', MEDIA_CONFIG.sangeet);
+          if (entry.target.id === 'video-phere') mountVideo('video-phere', MEDIA_CONFIG.phere);
+        }
+      });
+    }, { threshold: 0.25 });
+    document.querySelectorAll('.video-frame').forEach(el => vidIo.observe(el));
+  </script>
+</body>
+</html>

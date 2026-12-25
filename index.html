@@ -1051,22 +1051,28 @@
     .scroll-cue {
       position: relative;
       z-index: 2;
-      margin-top: 34px;
+      margin-top: 38px;
       display: inline-flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
       color: var(--gold-light);
-      font-size: 11px;
+      font-size: 16px;
+      font-weight: 600;
       letter-spacing: 2px;
       text-transform: uppercase;
       text-decoration: none;
-      opacity: 0.9;
+      opacity: 0.96;
       animation: bounceCue 2s ease-in-out infinite;
     }
 
-    .scroll-cue .arrow {
+    body.lang-hi .scroll-cue {
       font-size: 18px;
+      letter-spacing: 0 !important;
+    }
+
+    .scroll-cue .arrow {
+      font-size: 26px;
       line-height: 1;
     }
 
@@ -1089,6 +1095,170 @@
     body.lang-hi .letter-quote,
     body.lang-hi .fam-names {
       line-height: 1.75;
+    }
+
+    /* ============================================================
+       SENIOR-FRIENDLY BIGGER FONTS & CLEAN NON-BREAKING ALIGNMENT
+       ============================================================ */
+    .inv-item {
+      display: inline-block;
+      white-space: nowrap;
+      margin: 2px 8px;
+    }
+
+    .invocation-row {
+      font-size: 14px !important;
+      line-height: 1.75 !important;
+      margin-bottom: 14px !important;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2px 8px;
+    }
+
+    .mantra-box {
+      font-size: 15.5px !important;
+      line-height: 1.85 !important;
+      padding: 16px 14px !important;
+    }
+
+    .mantra-inv-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2px 6px;
+      margin-bottom: 8px;
+    }
+
+    .mantra-shloka {
+      font-size: 15.5px;
+      line-height: 1.85;
+      color: var(--ink);
+    }
+
+    .hero-eyebrow,
+    .letter-eyebrow {
+      font-size: 13.5px !important;
+      font-weight: 600 !important;
+    }
+
+    .hero-sub {
+      font-size: 21px !important;
+      line-height: 1.65 !important;
+      max-width: 390px !important;
+    }
+
+    .letter-quote {
+      font-size: 19px !important;
+      line-height: 1.85 !important;
+      font-weight: 500;
+      color: var(--ink) !important;
+    }
+
+    .person-name {
+      font-size: 30px !important;
+    }
+
+    .person-lineage {
+      font-size: 16.5px !important;
+      line-height: 1.85 !important;
+      color: var(--ink) !important;
+    }
+
+    .scratch-date {
+      font-size: 30px !important;
+    }
+
+    .scratch-sub,
+    .scratch-hint {
+      font-size: 14.5px !important;
+      line-height: 1.5;
+    }
+
+    .cd-num {
+      font-size: 30px !important;
+    }
+
+    .cd-lbl {
+      font-size: 12px !important;
+    }
+
+    .day-badge {
+      font-size: 22px !important;
+      padding: 10px 22px !important;
+    }
+
+    .tl-time {
+      font-size: 14px !important;
+      padding: 5px 14px !important;
+    }
+
+    .tl-name {
+      font-size: 25px !important;
+    }
+
+    .tl-sub {
+      font-size: 16px !important;
+    }
+
+    .ev-title {
+      font-size: 34px !important;
+    }
+
+    .ev-meta,
+    .ev-note,
+    .venue-addr {
+      font-size: 16.5px !important;
+      line-height: 1.7 !important;
+    }
+
+    .fam-heading {
+      font-size: 20px !important;
+    }
+
+    .fam-sub {
+      font-size: 14.5px !important;
+    }
+
+    .fam-names {
+      font-size: 16.5px !important;
+      line-height: 1.85 !important;
+      color: var(--ink) !important;
+    }
+
+    /* Visible Scroll Down Button on Every Section */
+    .next-sec-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin: 26px auto 0;
+      padding: 11px 22px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(212, 175, 106, 0.78);
+      background: linear-gradient(135deg, #2b1340 0%, #4d2870 100%);
+      color: var(--gold-light);
+      font-family: 'Noto Serif Devanagari', 'Poppins', serif;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: 0 8px 20px rgba(38, 18, 56, 0.25);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .next-sec-btn:active {
+      transform: scale(0.95);
+    }
+
+    .next-sec-btn .n-arrow {
+      font-size: 17px;
+      line-height: 1;
+      animation: sideBounce 1.4s ease-in-out infinite;
+    }
+
+    .next-sec-wrap {
+      text-align: center;
+      margin-top: 22px;
     }
   </style>
 </head>
@@ -1207,7 +1377,11 @@
     <!-- 1. Dramatic Spotlight Hero -->
     <section class="stage-hero">
       <div class="hero-inner">
-        <div class="invocation-row">।। श्री महावीराय नमः ।। &nbsp;|&nbsp; ।। श्री सिद्धी विनायक नमः ।। &nbsp;|&nbsp; ।। श्री गौतम गजधराय नमः ।।</div>
+        <div class="invocation-row">
+          <span class="inv-item">॥ श्री महावीराय नमः ॥</span>
+          <span class="inv-item">॥ श्री सिद्धी विनायक नमः ॥</span>
+          <span class="inv-item">॥ श्री गौतम गजधराय नमः ॥</span>
+        </div>
         <div class="hero-eyebrow" data-en="With the blessings of our families" data-hi="परिवार के आशीर्वाद से">With the blessings of our families</div>
         <h1 class="hero-title">Khushi <span class="hero-amp">&amp;</span> Manan</h1>
         <div class="gold-rule"></div>
@@ -1240,8 +1414,15 @@
         </p>
 
         <div class="mantra-box">
-          ।। श्री भुवाल माताय नमः ।। &nbsp;•&nbsp; ।। श्री कुल देवताय नमः ।। &nbsp;•&nbsp; ।। श्री महा कालीका माताय नमः ।।<br>
-          मंगलम् भगवान वीरो, मंगलम् गौतम प्रभु । मंगलम् स्थूलि भद्राद्यो, जैन धर्मोस्तु मंगलम् ।।
+          <div class="mantra-inv-row">
+            <span class="inv-item">॥ श्री भुवाल माताय नमः ॥</span>
+            <span class="inv-item">॥ श्री कुल देवताय नमः ॥</span>
+            <span class="inv-item">॥ श्री महा कालीका माताय नमः ॥</span>
+          </div>
+          <div class="mantra-shloka">
+            मंगलम् भगवान वीरो, मंगलम् गौतम प्रभु ।<br>
+            मंगलम् स्थूलि भद्राद्यो, जैन धर्मोस्तु मंगलम् ॥
+          </div>
         </div>
 
         <div class="couple-grid">
@@ -1277,11 +1458,17 @@
         </div>
 
 
+        <div class="next-sec-wrap">
+          <a href="#sec-scratch" class="next-sec-btn">
+            <span data-en="Next: Save The Date" data-hi="नीचे स्क्रॉल करें">नीचे स्क्रॉल करें</span>
+            <span class="n-arrow">↓</span>
+          </a>
+        </div>
       </div>
     </section>
 
     <!-- 3. Single Scratch-Card Save The Date + Live Countdown -->
-    <section class="velvet-section">
+    <section class="velvet-section" id="sec-scratch">
       <div class="letter-card reveal">
         <div class="letter-eyebrow" data-en="Save The Date" data-hi="तारीख सहेजें">Save The Date</div>
         <h2 class="serif" style="font-size: 30px; color: var(--ink);"
@@ -1313,11 +1500,17 @@
             <span data-en="Save the Date (.ics)" data-hi="कैलेंडर में सेव करें (.ics)">Save the Date (.ics)</span>
           </button>
         </div>
+        <div class="next-sec-wrap">
+          <a href="#sec-itinerary" class="next-sec-btn">
+            <span data-en="Next: Itinerary" data-hi="नीचे स्क्रॉल करें">नीचे स्क्रॉल करें</span>
+            <span class="n-arrow">↓</span>
+          </a>
+        </div>
       </div>
     </section>
 
     <!-- 4. Mangal Kshanikayein (Glam Center-Aligned Schedule) -->
-    <section class="velvet-section">
+    <section class="velvet-section" id="sec-itinerary">
       <div class="letter-card reveal">
         <div class="letter-eyebrow" data-en="✨ Wedding Itinerary ✨" data-hi="✨ मंगल क्षणिकाएं ✨">✨ Wedding Itinerary ✨</div>
         <div class="day-badge" data-en="Sunday, 24 January 2027" data-hi="रविवार, 24 जनवरी 2027">Sunday, 24 January 2027</div>
@@ -1372,11 +1565,17 @@
             सुरों संग सात फेरे
           </div>
         </div>
+        <div class="next-sec-wrap">
+          <a href="#sec-videos" class="next-sec-btn">
+            <span data-en="Next: Celebrations" data-hi="नीचे स्क्रॉल करें">नीचे स्क्रॉल करें</span>
+            <span class="n-arrow">↓</span>
+          </a>
+        </div>
       </div>
     </section>
 
     <!-- 5. Three Inline Autoplaying Cloudinary Video Cards -->
-    <section class="velvet-section">
+    <section class="velvet-section" id="sec-videos">
       <div class="event-video-card reveal">
         <div class="hero-eyebrow" data-en="Celebration I" data-hi="समारोह १">Celebration I</div>
         <h3 class="ev-title" data-en="Carnival Haldi" data-hi="कार्निवल हल्दी">Carnival Haldi</h3>
@@ -1400,10 +1599,16 @@
         <div class="video-frame" id="video-phere"></div>
         <p class="ev-note" data-en="Seven sacred vows around the holy fire, binding two souls for eternity." data-hi="पवित्र अग्नि के सात फेरे, दो आत्माओं का अनंत बंधन।">Seven sacred vows around the holy fire, binding two souls for eternity.</p>
       </div>
+      <div class="next-sec-wrap">
+          <a href="#sec-family" class="next-sec-btn">
+            <span data-en="Next: Family Blessings" data-hi="नीचे स्क्रॉल करें">नीचे स्क्रॉल करें</span>
+            <span class="n-arrow">↓</span>
+          </a>
+        </div>
     </section>
 
     <!-- 6. Complete Family Listings from Printed Card -->
-    <section class="velvet-section">
+    <section class="velvet-section" id="sec-family">
       <div class="letter-card reveal">
         <div class="letter-eyebrow" data-en="With Love &amp; Regards" data-hi="स्नेह एवं सम्मान सहित">With Love &amp; Regards</div>
 
@@ -1451,11 +1656,17 @@
           <div class="fam-heading">समधी प्रवर<span class="fam-sub">(Khemsara Family)</span></div>
           <div class="fam-names">श्रीमान् मनोहरलालजी, ललितकुमारजी, पंकजकुमारजी, अंकुरकुमारजी, उमंगकुमारजी, निरलजी, कशिशजी, मौलिकजी, मंत्रजी, मंथनजी, आर्विकजी एवं समस्त खेमसरा परिवार, लीमड़ी (गुजरात)</div>
         </div>
+        <div class="next-sec-wrap">
+          <a href="#sec-venue" class="next-sec-btn">
+            <span data-en="Next: Venue" data-hi="नीचे स्क्रॉल करें">नीचे स्क्रॉल करें</span>
+            <span class="n-arrow">↓</span>
+          </a>
+        </div>
       </div>
     </section>
 
     <!-- 7. Venue Card -->
-    <section class="velvet-section">
+    <section class="velvet-section" id="sec-venue">
       <div class="venue-card reveal">
         <div class="hero-eyebrow" data-en="Venue" data-hi="विवाह स्थल">Venue</div>
         <h2 class="venue-title" data-en="Ambika Resort, Jaora" data-hi="अंबिका रिसोर्ट, जावरा">Ambika Resort, Jaora</h2>

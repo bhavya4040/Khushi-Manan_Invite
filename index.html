@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
@@ -957,6 +957,96 @@
 
     .ics-btn:active { transform: scale(0.96); }
 
+    /* Clean alignment for sentences & bracketed subtitles */
+    .tl-name {
+      font-family: 'Cormorant Garamond', 'Noto Serif Devanagari', serif;
+      font-size: 23px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .tl-sub {
+      display: block;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-soft);
+      margin-top: 3px;
+    }
+
+    .person-lineage,
+    .letter-quote,
+    .hero-sub,
+    .fam-names,
+    .ev-note,
+    .venue-addr {
+      text-align: center;
+      text-wrap: balance;
+    }
+
+    .fam-sub {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink-soft);
+      margin-top: 1px;
+    }
+
+    /* Continuous Floating Side Scroll Indicator */
+    .side-scroll-cue {
+      position: fixed;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 390;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 7px;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 175, 106, 0.72);
+      background: rgba(24, 11, 36, 0.84);
+      color: var(--gold-light);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42);
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.45s ease;
+    }
+
+    .side-scroll-cue.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .side-scroll-cue .side-text {
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--gold-light);
+    }
+
+    body.lang-hi .side-scroll-cue .side-text {
+      letter-spacing: 0 !important;
+      font-size: 11px;
+    }
+
+    .side-scroll-cue .side-arrow {
+      font-size: 16px;
+      line-height: 1;
+      animation: sideBounce 1.3s ease-in-out infinite;
+    }
+
+    @keyframes sideBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(5px); }
+    }
+
     /* Scroll Down Cue on Hero */
     .scroll-cue {
       position: relative;
@@ -1002,7 +1092,7 @@
     }
   </style>
 </head>
-<body class="locked">
+<body class="locked lang-hi">
 
   <!-- ============================================================
        BACKGROUND SONG — Put your song file named "song.mp3" in the
@@ -1021,10 +1111,16 @@
     <span class="lotus-icon">🌸</span>
   </button>
 
+  <!-- Continuous Floating Side Scroll Indicator -->
+  <button type="button" class="side-scroll-cue" id="side-scroll-cue" aria-label="Scroll down">
+    <span class="side-text" data-en="SCROLL" data-hi="स्क्रॉल">स्क्रॉल</span>
+    <span class="side-arrow">↓</span>
+  </button>
+
   <!-- Language Toggle (Top-Right) -->
   <div class="lang-toggle" aria-label="Language toggle">
-    <button class="lang-btn active" id="btn-en" type="button">EN</button>
-    <button class="lang-btn" id="btn-hi" type="button">हिंदी</button>
+    <button class="lang-btn active" id="btn-hi" type="button">हिंदी</button>
+    <button class="lang-btn" id="btn-en" type="button">EN</button>
   </div>
 
   <!-- Continuous Ambient Gold Dust / Sparkles -->
@@ -1120,7 +1216,7 @@
            data-hi="माँ भुवाल के आशीर्वाद से छाजेड़ एवं खेमसरा परिवार आपको खुशी और मनन के मंगल परिणय में सादर आमंत्रित करते हैं।">
           Together with the Chhajed &amp; Khemsara families, we joyfully invite you to celebrate the beginning of our forever.
         </p>
-        <div class="hero-date-pill" data-en="24 &amp; 25 January 2027 • Jaora" data-hi="24 एवं 25 जनवरी 2027 • जावरा">24 &amp; 25 January 2027 • Jaora</div>
+
         <div>
           <a href="#invite-letter" class="scroll-cue" aria-label="Scroll down">
             <span data-en="Scroll Down" data-hi="नीचे स्क्रॉल करें">Scroll Down</span>
@@ -1228,33 +1324,53 @@
 
         <div class="timeline-item">
           <div class="tl-emoji">🪔</div>
-          <div class="tl-time" data-en="9:00 AM" data-hi="प्रातः 9:00 बजे">9:00 AM</div>
-          <div class="tl-name" data-en="Chak (Mangalmurti Mangalhari)" data-hi="चाक (मंगलमूर्ति मंगलहारी)">Chak (Mangalmurti Mangalhari)</div>
+          <div class="tl-time" data-en="9:00 AM" data-hi="प्रातः 9:00 बजे">प्रातः 9:00 बजे</div>
+          <div class="tl-name"
+               data-en="Chak<span class='tl-sub'>(Mangalmurti Mangalhari)</span>"
+               data-hi="चाक<span class='tl-sub'>(मंगलमूर्ति मंगलहारी)</span>">
+            चाक<span class="tl-sub">(मंगलमूर्ति मंगलहारी)</span>
+          </div>
         </div>
         <div class="timeline-item">
           <div class="tl-emoji">🌼</div>
-          <div class="tl-time" data-en="12:15 PM" data-hi="दोपहर 12:15 बजे">12:15 PM</div>
-          <div class="tl-name" data-en="Carnival Haldi (Dil Se Haldi Tak)" data-hi="कार्निवल हल्दी (दिल से हल्दी तक)">Carnival Haldi (Dil Se Haldi Tak)</div>
+          <div class="tl-time" data-en="12:15 PM" data-hi="दोपहर 12:15 बजे">दोपहर 12:15 बजे</div>
+          <div class="tl-name"
+               data-en="Carnival Haldi<span class='tl-sub'>(Dil Se Haldi Tak)</span>"
+               data-hi="कार्निवल हल्दी<span class='tl-sub'>(दिल से हल्दी तक)</span>">
+            कार्निवल हल्दी<span class="tl-sub">(दिल से हल्दी तक)</span>
+          </div>
         </div>
         <div class="timeline-item">
           <div class="tl-emoji">🎶</div>
-          <div class="tl-time" data-en="7:00 PM Onwards" data-hi="संध्या 7:00 बजे से">7:00 PM Onwards</div>
-          <div class="tl-name" data-en="Sangeet &amp; DJ Night (Surmay Sham)" data-hi="डी.जे. नाईट (सुरमय शाम)">Sangeet &amp; DJ Night (Surmay Sham)</div>
+          <div class="tl-time" data-en="7:00 PM Onwards" data-hi="संध्या 7:00 बजे से">संध्या 7:00 बजे से</div>
+          <div class="tl-name"
+               data-en="Sangeet &amp; DJ Night<span class='tl-sub'>(Surmay Sham)</span>"
+               data-hi="डी.जे. नाईट<span class='tl-sub'>(सुरमय शाम)</span>">
+            डी.जे. नाईट<span class="tl-sub">(सुरमय शाम)</span>
+          </div>
         </div>
 
         <div class="gold-rule"></div>
 
-        <div class="day-badge" data-en="Monday, 25 January 2027" data-hi="सोमवार, 25 जनवरी 2027">Monday, 25 January 2027</div>
+        <div class="day-badge" data-en="Monday, 25 January 2027" data-hi="सोमवार, 25 जनवरी 2027">सोमवार, 25 जनवरी 2027</div>
 
         <div class="timeline-item">
           <div class="tl-emoji">🍽️</div>
-          <div class="tl-time" data-en="12:15 PM Onwards" data-hi="दोपहर 12:15 बजे से आपके आगमन तक">12:15 PM Onwards</div>
-          <div class="tl-name" data-en="Ashirwad Samaroh &amp; Preetibhoj" data-hi="आशीर्वाद समारोह एवं प्रीतिभोज">Ashirwad Samaroh &amp; Preetibhoj</div>
+          <div class="tl-time" data-en="12:15 PM Onwards" data-hi="दोपहर 12:15 बजे से आपके आगमन तक">दोपहर 12:15 बजे से आपके आगमन तक</div>
+          <div class="tl-name"
+               data-en="Ashirwad Samaroh &amp; Preetibhoj"
+               data-hi="आशीर्वाद समारोह एवं प्रीतिभोज">
+            आशीर्वाद समारोह एवं प्रीतिभोज
+          </div>
         </div>
         <div class="timeline-item">
           <div class="tl-emoji">🔥</div>
-          <div class="tl-time" data-en="1:15 PM" data-hi="दोपहर 1:15 बजे">1:15 PM</div>
-          <div class="tl-name" data-en="Suron Sang Saat Phere" data-hi="सुरों संग सात फेरे">Suron Sang Saat Phere</div>
+          <div class="tl-time" data-en="1:15 PM" data-hi="दोपहर 1:15 बजे">दोपहर 1:15 बजे</div>
+          <div class="tl-name"
+               data-en="Suron Sang Saat Phere"
+               data-hi="सुरों संग सात फेरे">
+            सुरों संग सात फेरे
+          </div>
         </div>
       </div>
     </section>
@@ -1292,12 +1408,12 @@
         <div class="letter-eyebrow" data-en="With Love &amp; Regards" data-hi="स्नेह एवं सम्मान सहित">With Love &amp; Regards</div>
 
         <div class="family-block">
-          <div class="fam-heading">दिव्य आशीष (Heavenly Blessings)</div>
+          <div class="fam-heading">दिव्य आशीष<span class="fam-sub">(Heavenly Blessings)</span></div>
           <div class="fam-names">स्व. श्रीमती सूरजबेन – स्व. श्री दीपचंदजी छाजेड़, स्व. श्रीमती सोहनबेन – स्व. श्री सागरमलजी छाजेड़, स्व. श्रीमती मंजुलाबेन – स्व. श्री अशोककुमारजी छाजेड़</div>
         </div>
 
         <div class="family-block">
-          <div class="fam-heading">करबद्ध कुल स्तंभ (Chhajed Family)</div>
+          <div class="fam-heading">करबद्ध कुल स्तंभ<span class="fam-sub">(Chhajed Family)</span></div>
           <div class="fam-names">बसंतीलाल, मणीलाल, राजेन्द्रकुमार, सुनीलकुमार, सुधीरकुमार, मनीषकुमार, हेमन्तकुमार, मनोजकुमार, मयुषकुमार, मिलन, मेहुल एवं समस्त छाजेड़ परिवार</div>
         </div>
 
@@ -1307,32 +1423,32 @@
         </div>
 
         <div class="family-block">
-          <div class="fam-heading">विनीत (Vineet)</div>
+          <div class="fam-heading">विनीत<span class="fam-sub">(Vineet)</span></div>
           <div class="fam-names">प्रफुल्लकुमार – सौ. मनीषा छाजेड़, दीप एवं सूरज छाजेड़</div>
         </div>
 
         <div class="family-block">
-          <div class="fam-heading">स्वागतातुर (Swagatatoor)</div>
+          <div class="fam-heading">स्वागतातुर<span class="fam-sub">(Swagatatoor)</span></div>
           <div class="fam-names">विकास – सौ. निशा छाजेड़, वैभव – सौ. पायल छाजेड़</div>
         </div>
 
         <div class="family-block">
-          <div class="fam-heading">राह निहारते (Eagerly Awaiting)</div>
+          <div class="fam-heading">राह निहारते<span class="fam-sub">(Eagerly Awaiting)</span></div>
           <div class="fam-names">सौ. सुरभी – उमंगजी खेमसरा</div>
         </div>
 
         <div class="family-block">
-          <div class="fam-heading">बाल मनुहार (Little Hosts)</div>
+          <div class="fam-heading">बाल मनुहार<span class="fam-sub">(Little Hosts)</span></div>
           <div class="fam-names">नन्हें-मुन्हें सितारे है, खुशियों के से सहारे है, सब के प्यारे स्वागतकर्ता हमारे है – निरवि, विरांश, आर्विक, विहाना, निविशा</div>
         </div>
 
         <div class="family-block">
-          <div class="fam-heading">ननिहाल पक्ष (Maternal Family)</div>
+          <div class="fam-heading">ननिहाल पक्ष<span class="fam-sub">(Maternal Family)</span></div>
           <div class="fam-names">श्रीमान् निर्मलकुमारजी, अजयजी, अतुलजी, महावीरजी, विजयजी, भावेशजी, संदीपजी, दर्शनजी, तरणजी, देव, तीर्थ एवं समस्त तांतेड़ परिवार, सूरत (गुजरात)</div>
         </div>
 
         <div class="family-block">
-          <div class="fam-heading">समधी प्रवर (Khemsara Family)</div>
+          <div class="fam-heading">समधी प्रवर<span class="fam-sub">(Khemsara Family)</span></div>
           <div class="fam-names">श्रीमान् मनोहरलालजी, ललितकुमारजी, पंकजकुमारजी, अंकुरकुमारजी, उमंगकुमारजी, निरलजी, कशिशजी, मौलिकजी, मंत्रजी, मंथनजी, आर्विकजी एवं समस्त खेमसरा परिवार, लीमड़ी (गुजरात)</div>
         </div>
       </div>
@@ -1640,6 +1756,7 @@
         openingOverlay.classList.add('done');
         glitterActive = false;
         initScratchCard();
+        updateSideScrollCue();
         // Start continuous butterflies flowing for the entire time on the second page
         launchButterflies(6);
         if (!window._butterflyInterval) {
@@ -1669,6 +1786,22 @@
     }
     btnEn.addEventListener('click', () => setLang('en'));
     btnHi.addEventListener('click', () => setLang('hi'));
+    // Initialize Hindi as the default language immediately on load
+    setLang('hi');
+
+    /* Continuous Floating Side Scroll Indicator */
+    const sideScrollCue = document.getElementById('side-scroll-cue');
+    function updateSideScrollCue() {
+      if (!opened || !sideScrollCue) return;
+      const nearBottom = (window.innerHeight + window.scrollY) >= (document.body.offsetHeight - 140);
+      sideScrollCue.classList.toggle('visible', !nearBottom);
+    }
+    if (sideScrollCue) {
+      sideScrollCue.addEventListener('click', () => {
+        window.scrollBy({ top: Math.round(window.innerHeight * 0.78), behavior: 'smooth' });
+      });
+    }
+    window.addEventListener('scroll', updateSideScrollCue, { passive: true });
 
     /* ============================================================
        SINGLE SCRATCH CARD REVEAL

@@ -764,6 +764,90 @@
       box-shadow: 0 10px 26px rgba(212, 175, 106, 0.35);
     }
 
+    /* Farewell Blessing & Family Photo Section */
+    .farewell-card {
+      background: linear-gradient(180deg, #fffdf8 0%, var(--ivory-warm) 100%);
+      color: var(--ink);
+      border-radius: 22px;
+      padding: 34px 22px;
+      border: 1px solid rgba(212, 175, 106, 0.72);
+      box-shadow: var(--shadow-luxury), inset 0 0 0 6px rgba(212, 175, 106, 0.14);
+      text-align: center;
+    }
+
+    .farewell-heading {
+      font-family: 'Noto Serif Devanagari', 'Cormorant Garamond', serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+
+    .farewell-poem {
+      font-family: 'Noto Serif Devanagari', serif;
+      font-size: 17px;
+      line-height: 1.9;
+      color: var(--ink);
+      margin-bottom: 16px;
+      text-wrap: balance;
+    }
+
+    .farewell-blessing {
+      font-family: 'Noto Serif Devanagari', serif;
+      font-size: 17.5px;
+      font-weight: 600;
+      line-height: 1.8;
+      color: var(--ink-soft);
+      margin-bottom: 12px;
+      text-wrap: balance;
+    }
+
+    .farewell-name-highlight {
+      font-family: 'Noto Serif Devanagari', serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 6px 0 10px;
+    }
+
+    .farewell-signoff {
+      font-family: 'Noto Serif Devanagari', serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--gold-dark);
+      margin-top: 6px;
+      margin-bottom: 22px;
+    }
+
+    .family-photo-frame {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 18px;
+      border: 2px dashed rgba(156, 119, 55, 0.65);
+      background:
+        radial-gradient(circle at 50% 35%, rgba(212, 175, 106, 0.18), rgba(195, 158, 227, 0.14));
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      box-shadow: inset 0 0 0 4px rgba(255, 255, 255, 0.65);
+    }
+
+    .family-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .family-photo-placeholder {
+      padding: 20px;
+      color: var(--ink-soft);
+      font-size: 14.5px;
+      line-height: 1.65;
+    }
+
     .reveal {
       opacity: 0;
       transform: translateY(24px);
@@ -1511,6 +1595,51 @@
         </a>
       </div>
     </section>
+
+    <!-- 8. Final Farewell Blessing & Family Photo Slot -->
+    <section class="velvet-section" id="sec-farewell">
+      <div class="farewell-card reveal">
+        <div class="letter-eyebrow" data-en="💖 Our Precious Daughter 💖" data-hi="💖 हमारी लाड़ली 💖">💖 हमारी लाड़ली 💖</div>
+        <h2 class="farewell-heading" data-en="Our Beloved Khushi" data-hi="हमारी लाड़ली खुशी">हमारी लाड़ली खुशी</h2>
+
+        <p class="farewell-poem"
+           data-en="Decorating our home with her tiny steps…<br>Playing as a little doll in Babul's courtyard…<br>Weaving dreams holding Maa's pallu…<br>Laughing, pouting, and celebrating with siblings…<br>Smiling through every joy and sorrow of her loved ones…"
+           data-hi="अपने नन्हें-नन्हें कदमो से घर की दुनिया सजाती रही...<br>कभी गुड़िया बनकर बाबुल के आंगन में खेली...<br>कभी माँ का आँचल थामकर सपने संजोती रही...<br>भाई-बहनों के संग हंसती-रूठती रही और मनाती रही...<br>अपनो के हर सुख-दुख में मुस्कुराती रही...">
+          अपने नन्हें-नन्हें कदमो से घर की दुनिया सजाती रही...<br>
+          कभी गुड़िया बनकर बाबुल के आंगन में खेली...<br>
+          कभी माँ का आँचल थामकर सपने संजोती रही...<br>
+          भाई-बहनों के संग हंसती-रूठती रही और मनाती रही...<br>
+          अपनो के हर सुख-दुख में मुस्कुराती रही...
+        </p>
+
+        <p class="farewell-blessing"
+           data-en="May today fill our darling's life with new colors of love, happiness, and prosperity. This is our heartfelt prayer to God."
+           data-hi="आज हमारी लाड़ली के जीवन में प्रेम, सुख और समृद्धि के नए रंग भरें।<br>ईश्वर से यही मंगल कामना है">
+          आज हमारी लाड़ली के जीवन में प्रेम, सुख और समृद्धि के नए रंग भरें।<br>
+          ईश्वर से यही मंगल कामना है
+        </p>
+
+        <div class="farewell-name-highlight" data-en="“Khushi”" data-hi="“खुशी”">“खुशी”</div>
+
+        <p class="farewell-blessing"
+           data-en="Adorn your new home with love and bring pride to both families."
+           data-hi="अपने नये घर को प्रेम से सजाएं और<br>दोनो परिवार का मान बढ़ाएं।">
+          अपने नये घर को प्रेम से सजाएं और<br>
+          दोनो परिवार का मान बढ़ाएं।
+        </p>
+
+        <div class="farewell-signoff" data-en="Chhajed Family" data-hi="छाजेड़ परिवार">छाजेड़ परिवार</div>
+
+        <div class="family-photo-frame" id="family-photo-slot">
+          <div class="family-photo-placeholder"
+               data-en="📷 Family Photo Space<br>Add your image URL in MEDIA_CONFIG.familyPhoto"
+               data-hi="📷 परिवार की तस्वीर के लिए स्थान<br>MEDIA_CONFIG.familyPhoto में अपनी फोटो का लिंक डालें">
+            📷 परिवार की तस्वीर के लिए स्थान<br>
+            MEDIA_CONFIG.familyPhoto में अपनी फोटो का लिंक डालें
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer data-en="With love, Khushi &amp; Manan 💕✨" data-hi="सप्रेम, खुशी एवं मनन 💕✨">
@@ -1521,8 +1650,17 @@
     const MEDIA_CONFIG = {
       haldi: "https://player.cloudinary.com/embed/?cloud_name=tiwhmdbf&public_id=authenticated_video_d31df7e1ea830352a54fa9c4a9c2222ede7c26f59afa6922329415aa0790cfc6&autoplay=true&muted=true&loop=true&controls=false",
       sangeet: "https://player.cloudinary.com/embed/?cloud_name=tiwhmdbf&public_id=authenticated_video_8c8f2146632082e7bb73439b89b5a803bc4836be366f1fc72fe30d66d350f29b&autoplay=true&muted=true&loop=true&controls=false",
-      phere: "https://player.cloudinary.com/embed/?cloud_name=tiwhmdbf&public_id=authenticated_video_f602f24e0d89e7867b134723b494cd9dc7f8d84c92c6b2ed13bfe970f74e4377&autoplay=true&muted=true&loop=true&controls=false"
+      phere: "https://player.cloudinary.com/embed/?cloud_name=tiwhmdbf&public_id=authenticated_video_f602f24e0d89e7867b134723b494cd9dc7f8d84c92c6b2ed13bfe970f74e4377&autoplay=true&muted=true&loop=true&controls=false",
+      familyPhoto: "" // Paste your family image URL here (e.g., "https://res.cloudinary.com/.../family.jpg")
     };
+
+    function mountFamilyPhoto() {
+      const slot = document.getElementById('family-photo-slot');
+      if (!slot || !MEDIA_CONFIG.familyPhoto) return;
+      slot.style.border = '2px solid rgba(212, 175, 106, 0.75)';
+      slot.innerHTML = `<img src="${MEDIA_CONFIG.familyPhoto}" alt="Chhajed & Khemsara Family" loading="lazy">`;
+    }
+    mountFamilyPhoto();
 
     function mountVideo(containerId, url) {
       const box = document.getElementById(containerId);
